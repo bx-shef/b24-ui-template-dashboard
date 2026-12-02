@@ -1,5 +1,5 @@
 export default defineAppConfig({
   colorMode: true,
   colorModeInitialValue: 'auto',
-  colorModeStorageKey: null
+  colorModeStorageKey: 'dashboard:color-mode'
 })

@@ -1,101 +1,69 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { loadDeals, profile } from '../utils/deals'
-import type { Deal } from '../utils/deals'
+import { sub } from 'date-fns'
+import type { DropdownMenuItem } from '@bxshefby/b24ui-nuxt'
+import type { Period, Range } from '~/types'
 
-const sections = ['Сделки', 'Входящие', 'Клиенты', 'Настройки'] as const
-const section = ref<typeof sections[number]>('Сделки')
-const query = ref('')
-const period = ref('all')
-const descending = ref(true)
-const loading = ref(false)
-const error = ref('')
-const notifications = ref(profile.notifications)
-const deals = ref<Deal[]>(await loadDeals())
-const columns = [
-  { accessorKey: 'title', header: 'Сделка' },
-  { accessorKey: 'stage', header: 'Стадия' },
-  { accessorKey: 'amount', header: 'Сумма' },
-  { accessorKey: 'date', header: 'Дата' }
-]
-const filtered = computed(() => deals.value
-  .filter(deal => deal.title.toLowerCase().includes(query.value.trim().toLowerCase())
-    && (period.value === 'all' || deal.date.startsWith(period.value)))
-  .sort((a, b) => descending.value ? b.amount - a.amount : a.amount - b.amount))
+const { isNotificationsSlideoverOpen } = useDashboard()
 
-async function refresh(fail = false) {
-  loading.value = true
-  error.value = ''
-  try {
-    deals.value = await loadDeals(fail)
-  } catch {
-    error.value = 'Не удалось загрузить сделки.'
-  } finally {
-    loading.value = false
-  }
-}
+const items = [[{
+  label: 'Новое письмо',
+  icon: 'i-bx24-outline-send',
+  to: '/inbox?compose=1'
+}, {
+  label: 'Новый клиент',
+  icon: 'i-bx24-outline-add-person',
+  to: '/customers'
+}]] satisfies DropdownMenuItem[][]
+
+const range = shallowRef<Range>({
+  start: sub(new Date(), { days: 14 }),
+  end: new Date()
+})
+const period = ref<Period>('daily')
 </script>
 
 <template>
-  <B24Container class="grid gap-4 py-8 text-(--ui-color-base-0)">
-    <h1 class="text-3xl font-bold">
-      Рабочий стол
-    </h1>
-    <nav aria-label="Разделы" class="flex flex-wrap gap-2">
-      <B24Button v-for="item in sections" :key="item" :label="item" :aria-pressed="section === item" @click="section = item" />
-    </nav>
-    <section v-if="section === 'Сделки'" class="grid min-w-0 gap-4">
-      <h2 class="text-xl font-bold">
-        Сделки
-      </h2>
-      <div class="grid gap-4 sm:grid-cols-2">
-        <B24Card>Сделок: {{ filtered.length }}</B24Card>
-        <B24Card>Сумма: {{ filtered.reduce((total, deal) => total + deal.amount, 0) }}</B24Card>
-      </div>
-      <div class="flex flex-wrap items-end gap-4">
-        <B24FormField label="Фильтр по названию">
-          <B24Input v-model="query" />
-        </B24FormField>
-        <label class="grid gap-1">
-          Период
-          <select v-model="period" class="rounded border p-2">
-            <option value="all">Все даты</option>
-            <option value="2026-11">Ноябрь 2026</option>
-            <option value="2026-10">Октябрь 2026</option>
-          </select>
-        </label>
-        <B24Button :label="descending ? 'Сумма по убыванию' : 'Сумма по возрастанию'" @click="descending = !descending" />
-      </div>
-      <div class="flex flex-wrap gap-2">
-        <B24Button label="Обновить" :disabled="loading" @click="refresh()" />
-        <B24Button label="Смоделировать ошибку" :disabled="loading" @click="refresh(true)" />
-      </div>
-      <p v-if="loading" role="status">
-        Загрузка сделок…
-      </p>
-      <div v-else-if="error" class="grid justify-items-start gap-2">
-        <p role="alert">{{ error }}</p>
-        <B24Button label="Повторить" @click="refresh()" />
-      </div>
-      <div v-else-if="filtered.length" class="min-w-0 overflow-x-auto">
-        <B24Table :data="filtered" :columns="columns" class="min-w-[32rem]" />
-      </div>
-      <p v-else role="status">
-        Сделки по этому запросу отсутствуют.
-      </p>
-    </section>
-    <B24Card v-else-if="section === 'Входящие'">
-      Нет новых входящих сообщений.
-    </B24Card>
-    <B24Card v-else-if="section === 'Клиенты'">
-      <ul class="list-inside list-disc">
-        <li>Команда «Север»</li>
-        <li>Компания «Вектор»</li>
-      </ul>
-    </B24Card>
-    <B24Card v-else>
-      <p>{{ profile.name }}</p>
-      <label><input v-model="notifications" type="checkbox"> Уведомления</label>
-    </B24Card>
-  </B24Container>
+  <B24DashboardPanel id="home">
+    <template #header>
+      <B24DashboardNavbar title="Обзор" :b24ui="{ right: 'gap-3' }">
+        <template #leading>
+          <B24DashboardSidebarCollapse />
+        </template>
+
+        <template #right>
+          <B24Tooltip text="Уведомления" :kbds="['n']">
+            <B24Button
+              color="air-tertiary-no-accent"
+
+              aria-label="Уведомления"
+              @click="isNotificationsSlideoverOpen = true"
+            >
+              <B24Chip color="air-primary-alert" inset>
+                <B24Icon name="i-bx24-outline-notification" class="size-5 shrink-0" />
+              </B24Chip>
+            </B24Button>
+          </B24Tooltip>
+
+          <B24DropdownMenu :items="items">
+            <B24Button aria-label="Создать" icon="i-bx24-outline-plus-m" size="md" class="rounded-full" />
+          </B24DropdownMenu>
+        </template>
+      </B24DashboardNavbar>
+
+      <B24DashboardToolbar>
+        <template #left>
+          <!-- NOTE: The `-ms-1` class is used to align with the `DashboardSidebarCollapse` button here. -->
+          <HomeDateRangePicker v-model="range" class="-ms-1" />
+
+          <HomePeriodSelect v-model="period" :range="range" />
+        </template>
+      </B24DashboardToolbar>
+    </template>
+
+    <template #body>
+      <HomeStats :period="period" :range="range" />
+      <HomeChart :period="period" :range="range" />
+      <HomeSales :period="period" :range="range" />
+    </template>
+  </B24DashboardPanel>
 </template>
