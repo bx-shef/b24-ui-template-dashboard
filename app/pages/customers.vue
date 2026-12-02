@@ -41,7 +41,7 @@ function addCustomer(customer: Pick<User, 'name' | 'email'>) {
   added.value.unshift({ ...customer, id: Date.now(), status: 'subscribed', location: '—' })
 }
 function removeSelected() {
-  removed.value.push(...(table.value?.tableApi?.getFilteredSelectedRowModel().rows.map(row => row.original.id) || []))
+  removed.value.push(...(table.value?.tableApi?.getFilteredSelectedRowModel().rows.map((row: Row<User>) => row.original.id) || []))
   rowSelection.value = {}
 }
 
@@ -318,7 +318,7 @@ const pagination = ref({
         v-model:column-visibility="columnVisibility"
         v-model:row-selection="rowSelection"
         v-model:pagination="pagination"
-        :get-row-id="row => String(row.id)"
+        :get-row-id="(row: User) => String(row.id)"
         :pagination-options="{
           getPaginationRowModel: getPaginationRowModel()
         }"
