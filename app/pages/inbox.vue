@@ -10,6 +10,25 @@ const tabItems = [{
   label: 'Непрочитанные',
   value: 'unread'
 }]
+const sent = useLocalStorage<Mail[]>('dashboard:sent', [], { initOnMounted: true })
+const compose = ref(useRoute().query.compose === '1')
+const recipient = ref('')
+const subject = ref('')
+const message = ref('')
+function saveMail() {
+  const email = recipient.value.trim()
+  if (!email || !subject.value.trim() || !message.value.trim()) return
+  const id = Date.now()
+  const mail: Mail = {
+    id, subject: subject.value.trim(), body: message.value.trim(), date: new Date().toISOString(),
+    from: { id, email, name: email, status: 'subscribed', location: '' }
+  }
+  sent.value.unshift(mail)
+  selectedTab.value = 'all'
+  selectedMail.value = mail
+  compose.value = false
+  recipient.value = subject.value = message.value = ''
+}
 const selectedTab = ref('all')
 
 const { data: mails } = await useFetch<Mail[]>('/api/mails', { default: () => [] })
@@ -26,7 +45,7 @@ function markUnread(mail: Mail) {
   selectedMail.value = null
 }
 const filteredMails = computed(() => {
-  const visible = mails.value.filter(mail => !archived.value.includes(mail.id)).map(mail => unread.value.includes(mail.id) ? { ...mail, unread: true } : mail)
+  const visible = [...sent.value, ...mails.value].filter(mail => !archived.value.includes(mail.id)).map(mail => unread.value.includes(mail.id) ? { ...mail, unread: true } : mail)
   if (selectedTab.value === 'unread') {
     return visible.filter(mail => !!mail.unread)
   }
@@ -76,6 +95,7 @@ const isMobile = breakpoints.smaller('lg')
         </template>
 
         <template #right>
+          <B24Button size="sm" color="air-primary" label="Написать" @click="compose = true" />
           <B24Tabs
             v-model="selectedTab"
             :items="tabItems"
@@ -92,6 +112,16 @@ const isMobile = breakpoints.smaller('lg')
       <B24Icon name="i-bx24-outline-mail" class="size-32 text-dimmed" />
     </div>
 
+    <B24Modal v-model:open="compose" title="Новое письмо">
+      <template #body>
+        <form class="grid gap-3" @submit.prevent="saveMail">
+          <B24Input v-model="recipient" type="email" required placeholder="Адрес получателя" />
+          <B24Input v-model="subject" required placeholder="Тема письма" />
+          <B24Textarea v-model="message" required placeholder="Текст письма" />
+          <B24Button type="submit" label="Сохранить письмо" color="air-primary" />
+        </form>
+      </template>
+    </B24Modal>
     <ClientOnly>
       <B24Slideover v-if="isMobile" v-model:open="isMailPanelOpen">
         <template #content>

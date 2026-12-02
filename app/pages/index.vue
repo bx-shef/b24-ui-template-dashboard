@@ -8,7 +8,7 @@ const { isNotificationsSlideoverOpen } = useDashboard()
 const items = [[{
   label: 'Новое письмо',
   icon: 'i-bx24-outline-send',
-  to: '/inbox'
+  to: '/inbox?compose=1'
 }, {
   label: 'Новый клиент',
   icon: 'i-bx24-outline-add-person',
@@ -35,7 +35,7 @@ const period = ref<Period>('daily')
             <B24Button
               color="air-tertiary-no-accent"
 
-              square
+              aria-label="Уведомления"
               @click="isNotificationsSlideoverOpen = true"
             >
               <B24Chip color="air-primary-alert" inset>
@@ -45,7 +45,7 @@ const period = ref<Period>('daily')
           </B24Tooltip>
 
           <B24DropdownMenu :items="items">
-            <B24Button icon="i-bx24-outline-plus-m" size="md" class="rounded-full" />
+            <B24Button aria-label="Создать" icon="i-bx24-outline-plus-m" size="md" class="rounded-full" />
           </B24DropdownMenu>
         </template>
       </B24DashboardNavbar>

@@ -1,40 +1,34 @@
 <script setup lang="ts">
+import { useLocalStorage } from '@vueuse/core'
 import type { DropdownMenuItem } from '@bxshefby/b24ui-nuxt'
 
 defineProps<{
   collapsed?: boolean
 }>()
 
-const teams = ref([{
-  label: 'Лавка заказов',
-  avatar: {
-    src: '/team.svg',
-    alt: 'Лавка заказов'
-  }
-}, {
-  label: 'Склад',
-  avatar: {
-    src: '/team.svg',
-    alt: 'Склад'
-  }
-}, {
-  label: 'Поддержка',
-  avatar: {
-    src: '/team.svg',
-    alt: 'Поддержка'
-  }
-}])
-const selectedTeam = ref(teams.value[0])
+const teams = useLocalStorage('dashboard:teams', ['Лавка заказов', 'Склад', 'Поддержка'], { initOnMounted: true })
+const selectedName = useLocalStorage('dashboard:team', 'Лавка заказов', { initOnMounted: true })
+const selectedTeam = computed(() => ({ label: selectedName.value, avatar: { src: '/team.svg', alt: selectedName.value } }))
+const creating = ref(false)
+const newTeam = ref('')
+function createTeam() {
+  const label = newTeam.value.trim()
+  if (!label) return
+  if (!teams.value.includes(label)) teams.value.push(label)
+  selectedName.value = label
+  creating.value = false
+  newTeam.value = ''
+}
 
 const items = computed<DropdownMenuItem[][]>(() => {
   return [teams.value.map(team => ({
-    ...team,
+    label: team,
     onSelect() {
-      selectedTeam.value = team
+      selectedName.value = team
     }
   })), [{
     label: 'Создать команду',
-    to: '/settings/members',
+    onSelect: () => { creating.value = true },
     icon: 'i-bx24-outline-circle-plus'
   }, {
     label: 'Управление командами',
@@ -67,4 +61,12 @@ const items = computed<DropdownMenuItem[][]>(() => {
       }"
     />
   </B24DropdownMenu>
+  <B24Modal v-model:open="creating" title="Создать команду">
+    <template #body>
+      <form class="grid gap-3" @submit.prevent="createTeam">
+        <B24Input v-model="newTeam" aria-label="Название команды" required />
+        <B24Button type="submit" label="Создать" color="air-primary" />
+      </form>
+    </template>
+  </B24Modal>
 </template>

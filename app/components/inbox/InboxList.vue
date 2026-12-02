@@ -46,12 +46,14 @@ defineShortcuts({
 <template>
   <div class="overflow-y-auto divide-y divide-default">
     <div
-      v-for="(mail, index) in mails"
-      :key="index"
+      v-for="mail in mails"
+      :key="mail.id"
       :ref="(el) => { mailsRefs[mail.id] = el as Element | null }"
     >
-      <div
-        class="p-4 sm:px-6 text-sm cursor-pointer border-l-2 transition-colors"
+      <button
+        type="button"
+        :aria-label="mail.subject"
+        class="block w-full text-left p-4 sm:px-6 text-sm cursor-pointer border-l-2 transition-colors"
         :class="[
           mail.unread ? 'text-highlighted' : 'text-toned',
           selectedMail && selectedMail.id === mail.id
@@ -75,7 +77,7 @@ defineShortcuts({
         <p class="text-dimmed line-clamp-1">
           {{ mail.body }}
         </p>
-      </div>
+      </button>
     </div>
   </div>
 </template>

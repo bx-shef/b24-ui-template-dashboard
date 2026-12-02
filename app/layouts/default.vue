@@ -84,7 +84,7 @@ const groups = computed(() => [{
   items: [{
     id: 'source',
     label: 'Открыть код страницы',
-    icon: 'i-bx24-social-git-hub',
+    icon: 'i-bx24-social-github',
     to: `${sourceUrl}/app/pages${route.path === '/' ? '/index' : route.path}.vue`,
     target: '_blank'
   }]
@@ -92,7 +92,7 @@ const groups = computed(() => [{
 
 onMounted(async () => {
   const cookie = useCookie('cookie-consent')
-  if (cookie.value === 'accepted') {
+  if (cookie.value) {
     return
   }
 
@@ -110,6 +110,7 @@ onMounted(async () => {
     }, {
       label: 'Отклонить',
       color: 'air-tertiary-no-accent',
+      onClick: () => { cookie.value = 'declined' }
 
     }]
   })

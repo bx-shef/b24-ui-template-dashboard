@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { DateValue } from '@internationalized/date'
 import { useMediaQuery } from '@vueuse/core'
 import { DateFormatter, getLocalTimeZone, CalendarDate, today } from '@internationalized/date'
 import type { Range } from '~/types'
@@ -27,19 +28,24 @@ const toCalendarDate = (date: Date) => {
   )
 }
 
-const calendarRange = computed({
-  get: () => ({
-    start: selected.value.start ? toCalendarDate(selected.value.start) : undefined,
-    end: selected.value.end ? toCalendarDate(selected.value.end) : undefined
-  }),
-  set: (newValue: { start: CalendarDate | null, end: CalendarDate | null }) => {
+// Keep the first date while the user chooses the end of the range.
+const calendarRange = shallowRef({
+  start: toCalendarDate(selected.value.start) as DateValue,
+  end: toCalendarDate(selected.value.end) as DateValue | undefined
+})
+watch(selected, value => {
+  calendarRange.value = { start: toCalendarDate(value.start), end: toCalendarDate(value.end) }
+})
+function updateCalendar(value: { start?: DateValue, end?: DateValue } | null | undefined) {
+  if (!value?.start) return
+  calendarRange.value = { start: value.start, end: value.end }
+  if (value.end) {
     selected.value = {
-      start: newValue.start ? newValue.start.toDate(getLocalTimeZone()) : new Date(),
-      end: newValue.end ? newValue.end.toDate(getLocalTimeZone()) : new Date()
+      start: value.start.toDate(getLocalTimeZone()),
+      end: value.end.toDate(getLocalTimeZone())
     }
   }
-})
-
+}
 const isRangeSelected = (range: { days?: number, months?: number, years?: number }) => {
   if (!selected.value.start || !selected.value.end) return false
 
@@ -121,10 +127,11 @@ const selectRange = (range: { days?: number, months?: number, years?: number }) 
         </div>
 
         <B24Calendar
-          v-model="calendarRange"
+          :model-value="calendarRange"
           class="p-2"
           :number-of-months="wide ? 2 : 1"
           range
+          @update:model-value="updateCalendar"
         />
       </div>
     </template>

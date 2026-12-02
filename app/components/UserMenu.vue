@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLocalStorage } from '@vueuse/core'
 import type { DropdownMenuItem } from '@bxshefby/b24ui-nuxt'
 
 defineProps<{
@@ -6,24 +7,20 @@ defineProps<{
 }>()
 
 const colorMode = useColorMode()
-const appConfig = useAppConfig()
-
-watch(() => [appConfig.ui.colors.primary, appConfig.ui.colors.neutral], ([primary, neutral]) => {
-  if (import.meta.client) {
-    document.documentElement.style.setProperty('--ui-color-accent-main-primary', `var(--color-${primary}-500)`)
-    document.documentElement.style.setProperty('--ui-color-base-3', `var(--color-${neutral}-500)`)
-  }
+const palette = useLocalStorage('dashboard:palette', { primary: 'blue', neutral: 'zinc' }, { initOnMounted: true })
+watchEffect(() => {
+  if (!import.meta.client) return
+  document.documentElement.style.setProperty('--ui-color-accent-main-primary', `var(--color-${palette.value.primary}-500)`)
+  document.documentElement.style.setProperty('--ui-color-base-3', `var(--color-${palette.value.neutral}-500)`)
 })
 const colors = ['red', 'orange', 'amber', 'yellow', 'lime', 'green', 'emerald', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose']
 const neutrals = ['slate', 'gray', 'zinc', 'neutral', 'stone', 'taupe', 'mauve', 'mist', 'olive']
 
-const user = ref({
-  name: 'Анна Коваль',
-  avatar: {
-    src: '/team.svg',
-    alt: 'Анна Коваль'
-  }
-})
+const profile = useLocalStorage<{ name?: string, avatar?: string }>('dashboard:profile', {}, { initOnMounted: true })
+const user = computed(() => ({
+  name: profile.value.name || 'Анна Коваль',
+  avatar: { src: profile.value.avatar, alt: profile.value.name || 'Анна Коваль' }
+}))
 
 const items = computed<DropdownMenuItem[][]>(() => ([[{
   type: 'label',
@@ -47,7 +44,7 @@ const items = computed<DropdownMenuItem[][]>(() => ([[{
   children: [{
     label: 'Акцент',
     slot: 'chip',
-    chip: appConfig.ui.colors.primary,
+    chip: palette.value.primary,
     content: {
       align: 'center',
       collisionPadding: 16
@@ -56,18 +53,18 @@ const items = computed<DropdownMenuItem[][]>(() => ([[{
       label: color,
       chip: color,
       slot: 'chip',
-      checked: appConfig.ui.colors.primary === color,
+      checked: palette.value.primary === color,
       type: 'checkbox',
       onSelect: (e) => {
         e.preventDefault()
 
-        appConfig.ui.colors.primary = color
+        palette.value.primary = color
       }
     }))
   }, {
     label: 'Нейтральный',
     slot: 'chip',
-    chip: appConfig.ui.colors.neutral === 'neutral' ? 'old-neutral' : appConfig.ui.colors.neutral,
+    chip: palette.value.neutral === 'neutral' ? 'old-neutral' : palette.value.neutral,
     content: {
       align: 'end',
       collisionPadding: 16
@@ -77,11 +74,11 @@ const items = computed<DropdownMenuItem[][]>(() => ([[{
       chip: color === 'neutral' ? 'old-neutral' : color,
       slot: 'chip',
       type: 'checkbox',
-      checked: appConfig.ui.colors.neutral === color,
+      checked: palette.value.neutral === color,
       onSelect: (e) => {
         e.preventDefault()
 
-        appConfig.ui.colors.neutral = color
+        palette.value.neutral = color
       }
     }))
   }]
@@ -153,7 +150,7 @@ const items = computed<DropdownMenuItem[][]>(() => ([[{
   target: '_blank'
 }, {
   label: 'Репозиторий на GitHub',
-  icon: 'i-bx24-social-git-hub',
+  icon: 'i-bx24-social-github',
   to: 'https://github.com/bx-shef/b24-ui-template-dashboard',
   target: '_blank'
 }, {
