@@ -1,8 +1,11 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { defineShortcuts } from '@bxshefby/b24ui-nuxt/composables/defineShortcuts'
 import WorkspaceDetails from '../components/WorkspaceDetails.vue'
 import { loadDeals } from '../utils/deals'
 import type { Deal } from '../utils/deals'
+import { intervals, intervalStart, normalizeWorkspacePath } from '../utils/activity'
+import { teams, provideWorkspace } from '../utils/workspace'
 
 definePageMeta({
   validate: (route) =>
@@ -14,7 +17,7 @@ definePageMeta({
       '/settings/notifications',
       '/settings/members',
       '/settings/security'
-    ].includes(route.path),
+    ].includes(normalizeWorkspacePath(route.path)),
   key: 'workspace'
 })
 const sections = [
@@ -24,13 +27,58 @@ const sections = [
   { label: 'Настройки', to: '/settings' }
 ]
 const route = useRoute()
+const workspacePath = computed(() => normalizeWorkspacePath(route.path))
 const section = computed(
   () =>
     sections.find(
-      (item) => item.to === route.path || (item.to !== '/' && route.path.startsWith(item.to + '/'))
+      (item) => item.to === workspacePath.value || (item.to !== '/' && workspacePath.value.startsWith(item.to + '/'))
     )?.label ?? 'Сделки'
 )
+const { workspace, resetWorkspace } = provideWorkspace()
 const query = ref('')
+const startDate = ref('')
+const endDate = ref('')
+const interval = ref(intervals[0]!)
+const notificationsOpen = ref(false)
+const groups = [{
+  id: 'routes',
+  label: 'Разделы кабинета',
+  items: [
+    ...sections,
+    { label: 'Сотрудники', to: '/settings/members' },
+    { label: 'Уведомления', to: '/settings/notifications' },
+    { label: 'Безопасность', to: '/settings/security' }
+  ]
+}]
+defineShortcuts({
+  'g-h': () => { void navigateTo('/') },
+  'g-i': () => { void navigateTo('/inbox') },
+  'g-c': () => { void navigateTo('/customers') },
+  'g-s': () => { void navigateTo('/settings') },
+  n: () => { if (workspacePath.value === '/') notificationsOpen.value = !notificationsOpen.value }
+})
+const teamItems = computed(() => [
+  teams.map((team) => ({
+    label: team,
+    type: 'checkbox' as const,
+    checked: team === workspace.team,
+    onSelect: () => { workspace.team = team }
+  })),
+  [{ label: 'Сотрудники команды', to: '/settings/members' }]
+])
+const notificationThreads = computed(() =>
+  workspace.channels[1]?.enabled && workspace.channels[2]?.enabled
+    ? workspace.threads.filter((thread) => !thread.read && !thread.flags.includes('Архив') && !thread.flags.includes('Без уведомлений'))
+    : []
+)
+watch(() => route.fullPath, () => {
+  notificationsOpen.value = false
+  menuOpen.value = false
+})
+const threadId = computed(() => {
+  const value = Number(route.query.thread)
+  return Number.isSafeInteger(value) && value > 0 ? value : undefined
+})
 const period = ref('all')
 const descending = ref(true)
 const loading = ref(false)
@@ -47,7 +95,9 @@ const filtered = computed(() =>
     .filter(
       (deal) =>
         deal.title.toLowerCase().includes(query.value.trim().toLowerCase()) &&
-        (period.value === 'all' || deal.date.startsWith(period.value))
+        (period.value === 'all' || deal.date.startsWith(period.value)) &&
+        (!startDate.value || deal.date >= startDate.value) &&
+        (!endDate.value || deal.date <= endDate.value)
     )
     .sort((a, b) => (descending.value ? b.amount - a.amount : a.amount - b.amount))
 )
@@ -67,7 +117,10 @@ const stages = ['Принят', 'Сборка', 'Передан курьеру']
 const totals = computed(() => filtered.value.reduce((sum, item) => sum + item.amount, 0))
 const daily = computed(() => {
   const amounts = new Map<string, number>()
-  for (const item of filtered.value) amounts.set(item.date, (amounts.get(item.date) ?? 0) + item.amount)
+  for (const item of filtered.value) {
+    const bucket = intervalStart(item.date, interval.value)
+    amounts.set(bucket, (amounts.get(bucket) ?? 0) + item.amount)
+  }
   return Array.from(amounts)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([date, amount]) => ({ date, amount }))
@@ -83,11 +136,22 @@ const pageTitle = computed(
   () => (section.value === 'Сделки' ? 'Заказы интернет-магазина' : section.value) + ' · Лавка заказов'
 )
 useSeoMeta({ title: () => pageTitle.value, ogTitle: () => pageTitle.value })
+const order = ref<Deal>()
+const orderOpen = ref(false)
+function showOrder(deal: Deal) {
+  order.value = deal
+  orderOpen.value = true
+  document.dispatchEvent(new CustomEvent('template-action', { detail: { name: 'order_open' } }))
+}
+
 async function openOrder(title: string) {
   query.value = title
   period.value = 'all'
-  document.dispatchEvent(new CustomEvent('template-action', { detail: { name: 'order_open' } }))
+  startDate.value = ''
+  endDate.value = ''
   await navigateTo('/')
+  const selected = deals.value.find((item) => item.title === title)
+  if (selected) showOrder(selected)
 }
 const menuOpen = ref(false)
 const collapsed = ref(false)
@@ -95,6 +159,7 @@ const collapsed = ref(false)
 
 <template>
   <B24DashboardGroup as="main" :persistent="false">
+    <B24DashboardSearch :groups="groups" title="Поиск по кабинету" placeholder="Раздел или настройка" />
     <B24DashboardSidebar
       v-model:open="menuOpen"
       v-model:collapsed="collapsed"
@@ -109,6 +174,10 @@ const collapsed = ref(false)
           aria-label="Свернуть или развернуть панель"
       /></template>
       <template #default="{ collapsed: compact }">
+        <B24DashboardSearchButton label="Поиск по кабинету" aria-label="Поиск по кабинету" :collapsed="compact" />
+        <B24DropdownMenu v-if="!compact" :items="teamItems">
+          <B24Button :label="workspace.team" aria-label="Выбрать команду" use-dropdown />
+        </B24DropdownMenu>
         <nav v-if="!compact" aria-label="Разделы" class="grid gap-2">
           <B24Button
             v-for="item in sections"
@@ -122,6 +191,7 @@ const collapsed = ref(false)
       ></template>
       <template #footer="{ collapsed: compact }"
         ><nav v-if="!compact" aria-label="Ресурсы" class="grid gap-1">
+          <B24Button :label="workspace.profile.name" to="/settings" color="air-tertiary-no-accent" />
           <B24Button
             color="air-tertiary-no-accent"
             label="Возможности Битрикс24"
@@ -157,6 +227,26 @@ const collapsed = ref(false)
       </B24DashboardNavbar>
       <div class="workspace-main min-h-0 flex-1 overflow-auto">
         <section v-if="section === 'Сделки'" class="grid min-w-0 gap-4">
+          <div class="flex flex-wrap gap-2">
+            <B24DropdownMenu
+              :items="[
+              { label: 'Новое письмо', to: { path: '/inbox', query: { compose: 'new' } } },
+              { label: 'Новый клиент', to: { path: '/customers', query: { add: 'new' } } }
+            ]">
+              <B24Button label="Создать" use-dropdown color="air-primary" />
+            </B24DropdownMenu>
+            <B24Button label="Уведомления" @click="notificationsOpen = true" />
+            <B24ColorModeButton />
+          </div>
+          <B24Slideover v-model:open="notificationsOpen" title="Уведомления">
+            <template #body>
+              <div class="grid gap-3">
+                <B24Button v-for="thread in notificationThreads" :key="thread.id" :label="thread.subject" :to="{ path: '/inbox', query: { thread: thread.id } }" />
+                <p v-if="!notificationThreads.length">Новых уведомлений нет.</p>
+                <B24Button label="Настроить уведомления" to="/settings/notifications" />
+              </div>
+            </template>
+          </B24Slideover>
           <B24DashboardToolbar class="h-auto flex-wrap items-end gap-4 py-3">
             <B24FormField label="Фильтр по названию">
               <B24Input v-model="query" />
@@ -173,7 +263,11 @@ const collapsed = ref(false)
               :label="descending ? 'Сумма по убыванию' : 'Сумма по возрастанию'"
               @click="descending = !descending"
             />
+            <B24FormField label="С даты"><B24Input v-model="startDate" type="date" /></B24FormField>
+            <B24FormField label="По дату"><B24Input v-model="endDate" type="date" /></B24FormField>
+            <B24FormField label="Интервал графика"><B24Select v-model="interval" :items="intervals" /></B24FormField>
           </B24DashboardToolbar>
+          <p v-if="startDate && endDate && startDate > endDate" role="alert">Дата начала должна быть не позже даты окончания.</p>
           <h2 class="text-xl font-bold">Сделки</h2>
           <div class="grid gap-4 grid-cols-2 xl:grid-cols-4">
             <B24Card
@@ -223,9 +317,20 @@ const collapsed = ref(false)
             <B24Button label="Повторить" @click="refresh()" />
           </div>
           <div v-else-if="filtered.length" class="min-w-0 overflow-x-auto">
-            <B24Table :data="filtered" :columns="columns" class="min-w-[32rem]" />
+            <B24Table :data="filtered" :columns="columns" class="min-w-[32rem]">
+              <template #title-cell="{ row }">
+                <B24Button :label="row.original.title" color="air-tertiary-accent" @click="showOrder(row.original)" />
+              </template>
+            </B24Table>
           </div>
           <p v-else role="status">Сделки по этому запросу отсутствуют.</p>
+          <B24Slideover v-model:open="orderOpen" :title="order?.title" :description="order?.stage">
+            <template v-if="order" #body>
+              <B24PageCard title="Сведения о заказе" :description="'Дата · ' + order.date">
+                <p>Стоимость заказа: {{ currency(order.amount) }}</p>
+              </B24PageCard>
+            </template>
+          </B24Slideover>
           <details>
             <summary>Заказы по стадиям</summary>
             <ul class="grid gap-1 py-2">
@@ -238,7 +343,15 @@ const collapsed = ref(false)
             <B24Button label="Смоделировать ошибку" :disabled="loading" @click="refresh(true)" />
           </div>
         </section>
-        <WorkspaceDetails v-show="section !== 'Сделки'" :path="route.path" @open-order="openOrder" />
+        <WorkspaceDetails
+          v-if="section !== 'Сделки'"
+          :path="workspacePath"
+          :compose="route.query.compose === 'new'"
+          :add-customer="route.query.add === 'new'"
+          :thread-id="threadId"
+          @open-order="openOrder"
+          @reset="resetWorkspace"
+        />
       </div> </B24DashboardPanel
   ></B24DashboardGroup>
 </template>
