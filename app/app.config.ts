@@ -1,5 +1,8 @@
 export default defineAppConfig({
-  colorMode: true,
-  colorModeInitialValue: 'auto',
-  colorModeStorageKey: null
+  ui: {
+    colors: {
+      primary: 'blue',
+      neutral: 'zinc'
+    }
+  }
 })

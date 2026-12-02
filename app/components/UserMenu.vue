@@ -1,0 +1,205 @@
+<script setup lang="ts">
+import type { DropdownMenuItem } from '@bxshefby/b24ui-nuxt'
+
+defineProps<{
+  collapsed?: boolean
+}>()
+
+const colorMode = useColorMode()
+const appConfig = useAppConfig()
+
+watch(() => [appConfig.ui.colors.primary, appConfig.ui.colors.neutral], ([primary, neutral]) => {
+  if (import.meta.client) {
+    document.documentElement.style.setProperty('--ui-color-accent-main-primary', `var(--color-${primary}-500)`)
+    document.documentElement.style.setProperty('--ui-color-base-3', `var(--color-${neutral}-500)`)
+  }
+})
+const colors = ['red', 'orange', 'amber', 'yellow', 'lime', 'green', 'emerald', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose']
+const neutrals = ['slate', 'gray', 'zinc', 'neutral', 'stone', 'taupe', 'mauve', 'mist', 'olive']
+
+const user = ref({
+  name: 'Анна Коваль',
+  avatar: {
+    src: '/team.svg',
+    alt: 'Анна Коваль'
+  }
+})
+
+const items = computed<DropdownMenuItem[][]>(() => ([[{
+  type: 'label',
+  label: user.value.name,
+  avatar: user.value.avatar
+}], [{
+  label: 'Профиль',
+  to: '/settings',
+  icon: 'i-bx24-outline-person'
+}, {
+  label: 'Оплаты',
+  to: '/',
+  icon: 'i-bx24-outline-card'
+}, {
+  label: 'Настройки',
+  icon: 'i-bx24-outline-settings',
+  to: '/settings'
+}], [{
+  label: 'Тема',
+  icon: 'i-bx24-outline-settings',
+  children: [{
+    label: 'Акцент',
+    slot: 'chip',
+    chip: appConfig.ui.colors.primary,
+    content: {
+      align: 'center',
+      collisionPadding: 16
+    },
+    children: colors.map(color => ({
+      label: color,
+      chip: color,
+      slot: 'chip',
+      checked: appConfig.ui.colors.primary === color,
+      type: 'checkbox',
+      onSelect: (e) => {
+        e.preventDefault()
+
+        appConfig.ui.colors.primary = color
+      }
+    }))
+  }, {
+    label: 'Нейтральный',
+    slot: 'chip',
+    chip: appConfig.ui.colors.neutral === 'neutral' ? 'old-neutral' : appConfig.ui.colors.neutral,
+    content: {
+      align: 'end',
+      collisionPadding: 16
+    },
+    children: neutrals.map(color => ({
+      label: color,
+      chip: color === 'neutral' ? 'old-neutral' : color,
+      slot: 'chip',
+      type: 'checkbox',
+      checked: appConfig.ui.colors.neutral === color,
+      onSelect: (e) => {
+        e.preventDefault()
+
+        appConfig.ui.colors.neutral = color
+      }
+    }))
+  }]
+}, {
+  label: 'Оформление',
+  icon: 'i-bx24-outline-sun',
+  children: [{
+    label: 'Светлое',
+    icon: 'i-bx24-outline-sun',
+    type: 'checkbox',
+    checked: colorMode.value === 'light',
+    onSelect(e: Event) {
+      e.preventDefault()
+
+      colorMode.preference = 'light'
+    }
+  }, {
+    label: 'Тёмное',
+    icon: 'i-bx24-outline-moon',
+    type: 'checkbox',
+    checked: colorMode.value === 'dark',
+    onSelect(e: Event) {
+      e.preventDefault()
+
+      colorMode.preference = 'dark'
+    }
+  }]
+}], [{
+  label: 'Шаблоны',
+  icon: 'i-bx24-outline-apps',
+  children: [{
+    label: 'Starter',
+    to: 'https://starter.templates.bx-shef.by/'
+  }, {
+    label: 'Landing',
+    to: 'https://landing.templates.bx-shef.by/'
+  }, {
+    label: 'Docs',
+    to: 'https://docs.templates.bx-shef.by/'
+  }, {
+    label: 'SaaS',
+    to: 'https://saas.templates.bx-shef.by/'
+  }, {
+    label: 'Dashboard',
+    to: 'https://dashboard.templates.bx-shef.by/',
+    color: 'air-primary',
+    checked: true,
+    type: 'checkbox'
+  }, {
+    label: 'Chat',
+    to: 'https://chat.templates.bx-shef.by/'
+  }, {
+    label: 'Portfolio',
+    to: 'https://portfolio-template.nuxt.dev/'
+  }, {
+    label: 'Changelog',
+    to: 'https://changelog-template.nuxt.dev/'
+  }, {
+    label: 'Editor',
+    to: 'https://editor.templates.bx-shef.by/'
+  }, {
+    label: 'Calendar',
+    to: 'https://calendar.templates.bx-shef.by/'
+  }]
+}], [{
+  label: 'Документация',
+  icon: 'i-bx24-outline-bookmark',
+  to: 'https://b24-ui.bx-shef.by/',
+  target: '_blank'
+}, {
+  label: 'Репозиторий на GitHub',
+  icon: 'i-bx24-social-git-hub',
+  to: 'https://github.com/bx-shef/b24-ui-template-dashboard',
+  target: '_blank'
+}, {
+  label: 'Сборки Docker',
+  icon: 'i-bx24-outline-apps',
+  to: 'https://github.com/bx-shef/b24-ui/actions/workflows/template-images.yml',
+  target: '_blank'
+}], [{
+  label: 'Все шаблоны',
+  to: 'https://b24-ui.bx-shef.by/templates/',
+  icon: 'i-bx24-outline-arrow-right-m'
+}]]))
+</script>
+
+<template>
+  <B24DropdownMenu
+    :items="items"
+    :content="{ align: 'center', collisionPadding: 12 }"
+    :b24ui="{ content: collapsed ? 'w-48' : 'w-(--reka-dropdown-menu-trigger-width)' }"
+  >
+    <B24Button
+      v-bind="{
+        ...user,
+        label: collapsed ? undefined : user?.name,
+        trailingIcon: collapsed ? undefined : 'i-bx24-outline-chevron-down-m'
+      }"
+      color="air-tertiary-no-accent"
+
+      block
+      :square="collapsed"
+      class="data-[state=open]:bg-elevated"
+      :b24ui="{
+        trailingIcon: 'text-dimmed'
+      }"
+    />
+
+    <template #chip-leading="{ item }">
+      <div class="inline-flex items-center justify-center shrink-0 size-5">
+        <span
+          class="rounded-full ring ring-bg bg-(--chip-light) dark:bg-(--chip-dark) size-2"
+          :style="{
+            '--chip-light': `var(--color-${(item as any).chip}-500)`,
+            '--chip-dark': `var(--color-${(item as any).chip}-400)`
+          }"
+        />
+      </div>
+    </template>
+  </B24DropdownMenu>
+</template>

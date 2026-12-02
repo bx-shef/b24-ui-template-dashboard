@@ -8,13 +8,13 @@ export default defineNuxtConfig({
         {
           name: 'description',
           content:
-            'Рабочее место менеджера: отберите заказы по периоду, сравните суммы и найдите заказы на этапе сборки.'
+            'Рабочее место интернет-магазина с графиком выручки, входящей почтой, клиентской базой и настройками команды.'
         },
         { property: 'og:title', content: 'Заказы интернет-магазина · Лавка заказов' },
         {
           property: 'og:description',
           content:
-            'Рабочее место менеджера: отберите заказы по периоду, сравните суммы и найдите заказы на этапе сборки.'
+            'Рабочее место интернет-магазина с графиком выручки, входящей почтой, клиентской базой и настройками команды.'
         },
         { property: 'og:type', content: 'website' },
         { property: 'og:locale', content: 'ru_RU' },
@@ -29,10 +29,10 @@ export default defineNuxtConfig({
         {
           type: 'application/ld+json',
           textContent:
-            '{"@context": "https://schema.org", "@type": "WebSite", "name": "Заказы интернет-магазина · Лавка заказов", "url": "https://dashboard.templates.bx-shef.by/", "description": "Рабочее место менеджера: отберите заказы по периоду, сравните суммы и найдите заказы на этапе сборки.", "inLanguage": "ru"}'
+            '{"@context": "https://schema.org", "@type": "WebSite", "name": "Заказы интернет-магазина · Лавка заказов", "url": "https://dashboard.templates.bx-shef.by/", "description": "Рабочее место интернет-магазина с графиком выручки, входящей почтой, клиентской базой и настройками команды.", "inLanguage": "ru"}'
         }
       ]
     }
   },
-  css: ['~/main.css']
+  css: ['~/assets/css/main.css']
 })

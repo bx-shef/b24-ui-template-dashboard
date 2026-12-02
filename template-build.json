@@ -1,6 +1,8 @@
 {
   "template": "dashboard",
   "repository": "",
+  "sourceSha": "",
+  "sourceRepository": "",
   "sha": "",
   "runId": "",
   "number": "",
