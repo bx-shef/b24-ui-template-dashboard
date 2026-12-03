@@ -15,10 +15,9 @@
 
 [Открыть демо](https://dashboard.templates.bx-shef.by/) · [Запустить локально](#запуск) · [Мобильный экран](screenshots/mobile.png) · [Адаптировать с MCP и Skills](AGENTS.md)
 
-Чтобы получить исходники, выполните команду и перейдите в каталог `b24-ui-template-dashboard`.
-
 ```sh
 git clone https://github.com/bx-shef/b24-ui-template-dashboard.git
+cd b24-ui-template-dashboard
 ```
 
 [Исходник Nuxt UI](https://github.com/nuxt-ui-templates/dashboard/tree/650397f9942e4fe37e9939a0991330d2f20c6e9f) · [Интернет-магазин в Битрикс24](https://www.bitrix24.ru/features/crm/shop/)
