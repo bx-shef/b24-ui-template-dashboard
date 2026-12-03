@@ -4,11 +4,12 @@ const route = useRoute()
 const canonical = computed(() => new URL(route.path, 'https://dashboard.templates.bx-shef.by').href)
 useHead(() => ({ link: [{ rel: 'canonical', href: canonical.value }] }))
 useSeoMeta({ ogUrl: () => canonical.value })
-useColorMode()
 </script>
-
 <template>
   <B24App :locale="ru">
-    <NuxtPage />
+    <NuxtLoadingIndicator />
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
   </B24App>
 </template>

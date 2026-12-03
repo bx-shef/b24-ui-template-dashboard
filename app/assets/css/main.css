@@ -1,0 +1,11 @@
+@import 'tailwindcss' theme(static);
+@import '@bxshefby/b24ui-nuxt';
+
+@theme inline {
+  --color-primary: var(--ui-color-accent-main-primary);
+  --color-error: var(--ui-color-accent-main-alert);
+  --text-color-highlighted: var(--ui-color-base-1);
+  --text-color-toned: var(--ui-color-base-3);
+}
+
+body { background: var(--ui-color-bg-content-primary); color: var(--ui-color-base-1); }
