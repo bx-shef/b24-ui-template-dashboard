@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://b24-ui.bx-shef.by/"><img src="https://img.shields.io/badge/BX--SHEF-B24%20UI-2fc6f6?style=flat&amp;labelColor=121118" alt="BX-SHEF · Битрикс24 UI"></a>
+  <a href="https://b24-ui.bx-shef.by/"><img src="https://img.shields.io/badge/BX--SHEF-B24%20UI-2fc6f6?style=flat&amp;labelColor=121118" width="92" alt="BX-SHEF · Битрикс24 UI"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/Nuxt-4-4B3CD0?style=flat&amp;labelColor=121118" alt="Nuxt 4"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/Node.js-24-4B3CD0?style=flat&amp;labelColor=121118" alt="Node.js 24"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/bx-shef/b24-ui-template-dashboard?style=flat&amp;labelColor=121118&amp;color=4B3CD0" alt="Лицензия MIT"></a>
