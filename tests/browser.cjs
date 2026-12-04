@@ -24,6 +24,8 @@ async function verify(browser, width, colorScheme) {
       })
     }
     await visit('/')
+    const dateRange = page.getByRole('button', { name: /\d.* - .*\d/ })
+    await dateRange.click({ trial: true })
     await page.getByRole('button', { name: 'Принять', exact: true }).click()
     assert.equal(await page.locator('html').getAttribute('lang'), 'ru')
     assert.ok(await page.title())
@@ -31,7 +33,6 @@ async function verify(browser, width, colorScheme) {
     await page.keyboard.press('Tab')
     assert.ok(await page.evaluate(() => document.activeElement !== document.body))
     const period = page.getByRole('combobox', { name: 'Группировка отчёта' })
-    const dateRange = page.getByRole('button', { name: /\d.* - .*\d/ })
     for (const control of [dateRange, period]) {
       const { x, width: controlWidth } = await control.boundingBox()
       assert.ok(x >= 0 && x + controlWidth <= width, 'Панель периода должна помещаться целиком')
