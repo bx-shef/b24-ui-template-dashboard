@@ -90,7 +90,7 @@ const selectRange = (range: { days?: number, months?: number, years?: number }) 
     <B24Button
       color="air-tertiary-no-accent"
       icon="i-bx24-outline-calendar"
-      class="data-[state=open]:bg-elevated group"
+      class="min-w-0 max-w-full data-[state=open]:bg-elevated group"
     >
       <span class="truncate">
         <template v-if="selected.start">

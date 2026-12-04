@@ -4,7 +4,7 @@ const base = process.env.TEST_BASE_URL || 'http://127.0.0.1:4173'
 
 async function verify(browser, width, colorScheme) {
   const context = await browser.newContext({
-    viewport: { width, height: width === 390 ? 844 : 900 },
+    viewport: { width, height: width < 768 ? 844 : 900 },
     colorScheme,
     permissions: ['clipboard-read', 'clipboard-write']
   })
@@ -30,6 +30,17 @@ async function verify(browser, width, colorScheme) {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
     await page.keyboard.press('Tab')
     assert.ok(await page.evaluate(() => document.activeElement !== document.body))
+    const period = page.getByRole('combobox', { name: 'Группировка отчёта' })
+    const dateRange = page.getByRole('button', { name: /\d.* - .*\d/ })
+    for (const control of [dateRange, period]) {
+      const { x, width: controlWidth } = await control.boundingBox()
+      assert.ok(x >= 0 && x + controlWidth <= width, 'Панель периода должна помещаться целиком')
+    }
+    await period.click()
+    await page.getByRole('option', { name: 'По неделям' }).click()
+    assert.match(await period.innerText(), /По неделям/i)
+    const weekBounds = await period.boundingBox()
+    assert.ok(weekBounds.x >= 0 && weekBounds.x + weekBounds.width <= width)
     await visit('/customers')
     await page.getByRole('button', { name: 'Новый клиент' }).click()
     await page.getByRole('dialog').getByPlaceholder('Иван Петров').fill('Новый клиент')
@@ -50,7 +61,7 @@ async function verify(browser, width, colorScheme) {
 async function run() {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
   try {
-    for (const width of [390, 1440]) {
+    for (const width of [320, 390, 1440]) {
       for (const theme of ['light', 'dark']) await verify(browser, width, theme)
     }
   } finally {
