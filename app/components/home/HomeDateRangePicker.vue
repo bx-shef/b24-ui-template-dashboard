@@ -128,7 +128,7 @@ const selectRange = (range: { days?: number, months?: number, years?: number }) 
 
         <B24Calendar
           :model-value="calendarRange"
-          class="p-2"
+          class="p-2 max-[359px]:px-0"
           :number-of-months="wide ? 2 : 1"
           range
           @update:model-value="updateCalendar"
