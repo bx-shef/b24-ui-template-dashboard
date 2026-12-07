@@ -171,7 +171,7 @@ const items = computed<MenuItem[][]>(() => ([[{
 }, {
   label: 'Сборки Docker',
   slot: 'resource',
-  icon: simple-icons:docker'i-bx24-outline-apps',
+  icon: 'simple-icons:docker',
   to: 'https://github.com/bx-shef/b24-ui/actions/workflows/template-images.yml',
   target: '_blank'
 }], [{
