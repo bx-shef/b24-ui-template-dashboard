@@ -6,7 +6,7 @@ useHead(() => ({ link: [{ rel: 'canonical', href: canonical.value }] }))
 useSeoMeta({ ogUrl: () => canonical.value })
 </script>
 <template>
-  <B24App :locale="ru">
+  <B24App :locale="ru" :toaster="{ position: 'bottom-right' }">
     <NuxtLoadingIndicator />
     <NuxtLayout>
       <NuxtPage />
