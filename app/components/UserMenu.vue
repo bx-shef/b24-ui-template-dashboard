@@ -33,14 +33,14 @@ const items = computed<DropdownMenuItem[][]>(() => ([[{
 }, {
   label: 'Оплаты',
   to: '/',
-  icon: 'i-bx24-outline-card'
+  icon: 'i-bx24-main-credit-debit-card'
 }, {
   label: 'Настройки',
   icon: 'i-bx24-outline-settings',
   to: '/settings'
 }], [{
   label: 'Тема',
-  icon: 'i-bx24-outline-settings',
+  icon: 'i-bx24-outline-palette',
   children: [{
     label: 'Акцент',
     slot: 'chip',
@@ -84,7 +84,7 @@ const items = computed<DropdownMenuItem[][]>(() => ([[{
   }]
 }, {
   label: 'Оформление',
-  icon: 'i-bx24-outline-sun',
+  icon: 'i-bx24-outline-contrast',
   children: [{
     label: 'Светлое',
     icon: 'i-bx24-outline-sun',
@@ -108,7 +108,7 @@ const items = computed<DropdownMenuItem[][]>(() => ([[{
   }]
 }], [{
   label: 'Шаблоны',
-  icon: 'i-bx24-outline-apps',
+  icon: 'i-bx24-outline-browser',
   children: [{
     label: 'Starter',
     to: 'https://starter.templates.bx-shef.by/'
@@ -145,13 +145,18 @@ const items = computed<DropdownMenuItem[][]>(() => ([[{
   }]
 }], [{
   label: 'Документация',
-  icon: 'i-bx24-outline-bookmark',
+  icon: 'i-bx24-crm-book-open',
   to: 'https://b24-ui.bx-shef.by/',
   target: '_blank'
 }, {
   label: 'Репозиторий на GitHub',
   icon: 'i-bx24-social-github',
   to: 'https://github.com/bx-shef/b24-ui-template-dashboard',
+  target: '_blank'
+}, {
+  label: 'Развернуть на Vercel',
+  icon: 'simple-icons:vercel',
+  to: 'https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fbx-shef%2Fb24-ui-template-dashboard',
   target: '_blank'
 }, {
   label: 'Сборки Docker',
@@ -175,7 +180,7 @@ const items = computed<DropdownMenuItem[][]>(() => ([[{
       v-bind="{
         ...user,
         label: collapsed ? undefined : user?.name,
-        trailingIcon: collapsed ? undefined : 'i-bx24-outline-chevron-down-m'
+        trailingIcon: collapsed ? undefined : 'i-bx24-actions-expand-1'
       }"
       color="air-tertiary-no-accent"
 

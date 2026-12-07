@@ -20,7 +20,7 @@ const links = [[{
   to: '/settings/security'
 }], [{
   label: 'Документация',
-  icon: 'i-bx24-outline-bookmark',
+  icon: 'i-bx24-crm-book-open',
   to: 'https://b24-ui.bx-shef.by/',
   target: '_blank'
 }]] satisfies NavigationMenuItem[][]

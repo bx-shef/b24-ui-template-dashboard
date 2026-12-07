@@ -51,7 +51,7 @@ const items = (member: Member) => [{
 
         <B24DropdownMenu :items="items(member)" :content="{ align: 'end' }">
           <B24Button
-            icon="i-bx24-outline-more-vertical-m"
+            icon="i-bx24-outline-more-vertical-l"
             color="air-tertiary-no-accent"
 
           />
