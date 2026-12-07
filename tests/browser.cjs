@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict')
 const { icons } = require('@bxshefby/icons-json')
-const vercel = require('../shared/icons/simple-icons.json').icons.vercel
+const brandIcons = require('../shared/icons/simple-icons.json').icons
 const { chromium } = require('playwright')
 const base = process.env.TEST_BASE_URL || 'http://127.0.0.1:4173'
 
@@ -73,9 +73,10 @@ async function verify(browser, width, colorScheme) {
       icons.icons['outline-graphs-pie']
     )
     if (width === 1440) {
-      await page.getByRole('button', { name: 'Анна Коваль', exact: true }).click()
+      await page.getByRole('button', { name: /Анна Коваль$/ }).click()
       const deployment = page.getByRole('menuitem', { name: 'Развернуть на Vercel' })
-      await assertIcon(deployment, vercel)
+      await assertIcon(deployment, brandIcons.vercel)
+      await assertIcon(page.getByRole('menuitem', { name: 'Сборки Docker' }), brandIcons.docker)
       await page.keyboard.press('Escape')
     }
     await visit('/customers')
