@@ -64,7 +64,7 @@ const links = [[{
   }]
 }], [{
   label: 'Обратная связь',
-  icon: 'i-bx24-outline-chat-list',
+  icon: 'i-bx24-outline-messenger',
   to: 'https://github.com/bx-shef/b24-ui-template-dashboard',
   target: '_blank'
 }, {

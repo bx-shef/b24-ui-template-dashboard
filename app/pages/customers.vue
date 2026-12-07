@@ -145,7 +145,7 @@ const columns: TableColumn<User>[] = [
           ? isSorted === 'asc'
             ? 'i-bx24-outline-letter-sort-up'
             : 'i-bx24-outline-letter-sort-down'
-          : 'i-bx24-outline-sort-activity',
+          : 'i-bx24-outline-change-order-2',
         class: '-mx-2.5',
         onClick: () => column.toggleSorting(column.getIsSorted() === 'asc')
       })
@@ -188,7 +188,7 @@ const columns: TableColumn<User>[] = [
           },
           () =>
             h(B24Button, {
-              icon: 'i-bx24-outline-more-vertical-m',
+              icon: 'i-bx24-outline-more-vertical-l',
               color: 'air-tertiary-no-accent',
 
               class: 'ml-auto'
@@ -306,7 +306,7 @@ const pagination = ref({
               label="Столбцы"
               color="air-tertiary-no-accent"
               variant="outline"
-              trailing-icon="i-bx24-outline-settings"
+              trailing-icon="i-bx24-outline-filter-2-lines"
             />
           </B24DropdownMenu>
         </div>

@@ -26,15 +26,15 @@ const dropdownItems = [[{
 }, {
   label: 'Отметить важным',
   onSelect: () => toggle(important),
-  icon: 'i-bx24-outline-alert'
+  icon: 'i-bx24-outline-alert-accent'
 }], [{
   label: 'В избранное',
   onSelect: () => toggle(important),
-  icon: 'i-bx24-outline-bookmark'
+  icon: 'i-bx24-outline-favorite'
 }, {
   label: 'Отключить уведомления',
   onSelect: () => toggle(muted),
-  icon: 'i-bx24-outline-pause-m'
+  icon: 'i-bx24-outline-notification-off'
 }]]
 
 const toast = useToast()
@@ -75,7 +75,7 @@ function onSubmit() {
     <B24DashboardNavbar :title="mail.subject" :toggle="false">
       <template #leading>
         <B24Button
-          icon="i-bx24-outline-cross-m"
+          icon="i-bx24-outline-cross-l"
           color="air-tertiary-no-accent"
           class="-ms-1.5"
           @click="emits('close')"
@@ -98,7 +98,7 @@ function onSubmit() {
 
         <B24DropdownMenu :items="dropdownItems">
           <B24Button
-            icon="i-bx24-outline-more-vertical-m"
+            icon="i-bx24-outline-more-vertical-l"
             color="air-tertiary-no-accent"
 
           />

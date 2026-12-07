@@ -52,6 +52,7 @@ const columns: TableColumn<Sale>[] = [
     header: 'Дата',
     cell: ({ row }) => {
       return new Date(row.getValue('date')).toLocaleString('ru-RU', {
+        timeZone: reportTimeZone,
         day: 'numeric',
         month: 'short',
         hour: '2-digit',

@@ -48,7 +48,7 @@ const items = computed<DropdownMenuItem[][]>(() => {
       v-bind="{
         ...selectedTeam,
         label: collapsed ? undefined : selectedTeam?.label,
-        trailingIcon: collapsed ? undefined : 'i-bx24-outline-chevron-down-m'
+        trailingIcon: collapsed ? undefined : 'i-bx24-actions-expand-1'
       }"
       color="air-tertiary-no-accent"
 

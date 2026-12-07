@@ -23,14 +23,14 @@ const baseStats = [{
   maxVariation: 25
 }, {
   title: 'Конверсии',
-  icon: 'i-bx24-outline-graphs-diagram',
+  icon: 'i-bx24-outline-graphs-pie',
   minValue: 1000,
   maxValue: 2000,
   minVariation: -10,
   maxVariation: 20
 }, {
   title: 'Выручка',
-  icon: 'i-bx24-outline-wallet',
+  icon: 'i-bx24-outline-money',
   minValue: 200000,
   maxValue: 500000,
   minVariation: -20,

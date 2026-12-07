@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import type { DateValue } from '@internationalized/date'
 import { useMediaQuery } from '@vueuse/core'
-import { DateFormatter, getLocalTimeZone, CalendarDate, today } from '@internationalized/date'
+import { DateFormatter, fromDate, toCalendarDate, today } from '@internationalized/date'
 import type { Range } from '~/types'
 
 const wide = useMediaQuery('(min-width: 680px)')
 const df = new DateFormatter('ru-RU', {
-  dateStyle: 'medium'
+  dateStyle: 'medium', timeZone: reportTimeZone
 })
 
 const selected = defineModel<Range>({ required: true })
@@ -20,36 +20,30 @@ const ranges = [
   { label: 'Последний год', years: 1 }
 ]
 
-const toCalendarDate = (date: Date) => {
-  return new CalendarDate(
-    date.getFullYear(),
-    date.getMonth() + 1,
-    date.getDate()
-  )
-}
+const reportDate = (date: Date) => toCalendarDate(fromDate(date, reportTimeZone))
 
 // Keep the first date while the user chooses the end of the range.
 const calendarRange = shallowRef({
-  start: toCalendarDate(selected.value.start) as DateValue,
-  end: toCalendarDate(selected.value.end) as DateValue | undefined
+  start: reportDate(selected.value.start) as DateValue,
+  end: reportDate(selected.value.end) as DateValue | undefined
 })
 watch(selected, value => {
-  calendarRange.value = { start: toCalendarDate(value.start), end: toCalendarDate(value.end) }
+  calendarRange.value = { start: reportDate(value.start), end: reportDate(value.end) }
 })
 function updateCalendar(value: { start?: DateValue, end?: DateValue } | null | undefined) {
   if (!value?.start) return
   calendarRange.value = { start: value.start, end: value.end }
   if (value.end) {
     selected.value = {
-      start: value.start.toDate(getLocalTimeZone()),
-      end: value.end.toDate(getLocalTimeZone())
+      start: value.start.toDate(reportTimeZone),
+      end: value.end.toDate(reportTimeZone)
     }
   }
 }
 const isRangeSelected = (range: { days?: number, months?: number, years?: number }) => {
   if (!selected.value.start || !selected.value.end) return false
 
-  const currentDate = today(getLocalTimeZone())
+  const currentDate = today(reportTimeZone)
   let startDate = currentDate.copy()
 
   if (range.days) {
@@ -60,14 +54,14 @@ const isRangeSelected = (range: { days?: number, months?: number, years?: number
     startDate = startDate.subtract({ years: range.years })
   }
 
-  const selectedStart = toCalendarDate(selected.value.start)
-  const selectedEnd = toCalendarDate(selected.value.end)
+  const selectedStart = reportDate(selected.value.start)
+  const selectedEnd = reportDate(selected.value.end)
 
   return selectedStart.compare(startDate) === 0 && selectedEnd.compare(currentDate) === 0
 }
 
 const selectRange = (range: { days?: number, months?: number, years?: number }) => {
-  const endDate = today(getLocalTimeZone())
+  const endDate = today(reportTimeZone)
   let startDate = endDate.copy()
 
   if (range.days) {
@@ -79,8 +73,8 @@ const selectRange = (range: { days?: number, months?: number, years?: number }) 
   }
 
   selected.value = {
-    start: startDate.toDate(getLocalTimeZone()),
-    end: endDate.toDate(getLocalTimeZone())
+    start: startDate.toDate(reportTimeZone),
+    end: endDate.toDate(reportTimeZone)
   }
 }
 </script>
@@ -89,7 +83,7 @@ const selectRange = (range: { days?: number, months?: number, years?: number }) 
   <B24Popover :content="{ align: 'start' }" :modal="true">
     <B24Button
       color="air-tertiary-no-accent"
-      icon="i-bx24-outline-calendar"
+      icon="i-bx24-outline-calendar-empty"
       class="min-w-0 max-w-full data-[state=open]:bg-elevated group"
     >
       <span class="truncate">
@@ -107,7 +101,7 @@ const selectRange = (range: { days?: number, months?: number, years?: number }) 
       </span>
 
       <template #trailing>
-        <B24Icon name="i-bx24-outline-chevron-down-m" class="shrink-0 text-dimmed size-5 group-data-[state=open]:rotate-180 transition-transform duration-200" />
+        <B24Icon name="i-bx24-outline-chevron-down-l" class="shrink-0 text-dimmed size-5 group-data-[state=open]:rotate-180 transition-transform duration-200" />
       </template>
     </B24Button>
 
