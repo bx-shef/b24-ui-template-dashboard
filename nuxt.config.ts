@@ -3,7 +3,7 @@ import simpleIcons from './shared/icons/simple-icons.json'
 export default defineNuxtConfig({
   icon: {
     customCollections: [simpleIcons],
-    clientBundle: { icons: ['simple-icons:vercel'] },
+    clientBundle: { icons: ['simple-icons:vercel', 'simple-icons:docker'] },
     fallbackToApi: false
   },
   modules: ['@bxshefby/b24ui-nuxt'],
