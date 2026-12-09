@@ -15,9 +15,9 @@ const items = [[{
   to: '/customers'
 }]] satisfies DropdownMenuItem[][]
 
-const range = shallowRef<Range>({
-  start: sub(new Date(), { days: 14 }),
-  end: new Date()
+const range = useState<Range>('dashboard:range', () => {
+  const end = new Date()
+  return { start: sub(end, { days: 14 }), end }
 })
 const period = ref<Period>('daily')
 </script>
@@ -45,18 +45,14 @@ const period = ref<Period>('daily')
           </B24Tooltip>
 
           <B24DropdownMenu :items="items">
-            <B24Button aria-label="Создать" icon="i-bx24-outline-plus-m" size="md" class="rounded-full" />
+            <B24Button aria-label="Создать" icon="i-bx24-outline-plus-l" size="md" class="rounded-full" />
           </B24DropdownMenu>
         </template>
       </B24DashboardNavbar>
 
-      <B24DashboardToolbar>
-        <template #left>
-          <!-- NOTE: The `-ms-1` class is used to align with the `DashboardSidebarCollapse` button here. -->
-          <HomeDateRangePicker v-model="range" class="-ms-1" />
-
-          <HomePeriodSelect v-model="period" :range="range" />
-        </template>
+      <B24DashboardToolbar class="flex-wrap justify-start py-1.5">
+        <HomeDateRangePicker v-model="range" />
+        <HomePeriodSelect v-model="period" :range="range" />
       </B24DashboardToolbar>
     </template>
 

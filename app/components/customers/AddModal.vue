@@ -28,7 +28,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 
 <template>
   <B24Modal v-model:open="open" title="Новый клиент" description="Введите имя и электронную почту клиента.">
-    <B24Button label="Новый клиент" icon="i-bx24-outline-plus-m" />
+    <B24Button label="Новый клиент" icon="i-bx24-outline-plus-l" />
 
     <template #body>
       <B24Form

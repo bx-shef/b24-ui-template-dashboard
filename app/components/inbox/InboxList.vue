@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { format, isToday } from 'date-fns'
-import { ru } from 'date-fns/locale'
 import type { Mail } from '~/types'
 
 const props = defineProps<{
   mails: Mail[]
 }>()
 
+const referenceTime = useState('inbox:reference-time', () => new Date())
 const mailsRefs = ref<Record<number, Element | null>>({})
 
 const selectedMail = defineModel<Mail | null>()
@@ -69,7 +68,7 @@ defineShortcuts({
             <B24Chip v-if="mail.unread" />
           </div>
 
-          <span>{{ isToday(new Date(mail.date)) ? format(new Date(mail.date), 'HH:mm') : format(new Date(mail.date), 'dd MMM', { locale: ru }) }}</span>
+          <span>{{ formatInboxDate(mail.date, referenceTime) }}</span>
         </div>
         <p class="truncate" :class="[mail.unread && 'font-semibold']">
           {{ mail.subject }}
