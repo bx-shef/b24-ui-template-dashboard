@@ -48,7 +48,7 @@ async function verify(browser, width, colorScheme) {
     await dateRange.click({ trial: true })
     const cookieNotice = page.getByRole('region', { name: 'Настройки cookie' })
     const notice = await cookieNotice.boundingBox()
-    const content = await page.locator('main').boundingBox()
+    const content = await page.locator('[data-dashboard-content]').boundingBox()
     assert.ok(notice && content && content.y + content.height <= notice.y + 1)
     await cookieNotice.getByRole('button', { name: 'Принять', exact: true }).click()
     await cookieNotice.waitFor({ state: 'hidden' })
@@ -117,6 +117,16 @@ async function verify(browser, width, colorScheme) {
 async function run() {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
   try {
+    const missing = await browser.newPage()
+    try {
+      const response = await missing.goto(base + '/audit-missing-route')
+      assert.equal(response.status(), 404)
+      await missing.getByRole('heading', { name: 'Страница не найдена', exact: true }).waitFor()
+      await missing.getByRole('link', { name: 'На главную', exact: true }).click()
+      await missing.waitForURL(base + '/')
+    } finally {
+      await missing.close()
+    }
     for (const width of [320, 390, 1440]) {
       for (const theme of ['light', 'dark']) await verify(browser, width, theme)
     }
