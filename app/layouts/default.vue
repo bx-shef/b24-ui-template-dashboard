@@ -4,7 +4,6 @@ import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
 import { build } from '~/utils/templateRuntime'
 const sourceUrl = 'https://github.com/bx-shef/b24-ui-template-dashboard/tree/' + (build.sourceSha || 'port/literal-upstream-dashboard')
 const route = useRoute()
-const toast = useToast()
 
 const open = ref(false)
 
@@ -90,31 +89,7 @@ const groups = computed(() => [{
   }]
 }])
 
-onMounted(async () => {
-  const cookie = useCookie('cookie-consent')
-  if (cookie.value) {
-    return
-  }
-
-  toast.add({
-    title: 'Для настроек интерфейса используются локальные файлы cookie.',
-    duration: 0,
-    close: false,
-    actions: [{
-      label: 'Принять',
-      color: 'air-tertiary-no-accent',
-
-      onClick: () => {
-        cookie.value = 'accepted'
-      }
-    }, {
-      label: 'Отклонить',
-      color: 'air-tertiary-no-accent',
-      onClick: () => { cookie.value = 'declined' }
-
-    }]
-  })
-})
+const cookie = useCookie('cookie-consent')
 </script>
 
 <template>
@@ -158,7 +133,23 @@ onMounted(async () => {
 
     <B24DashboardSearch :groups="groups" />
 
-    <slot />
+    <div class="flex min-h-0 min-w-0 flex-1 flex-col">
+      <div data-dashboard-content class="flex min-h-0 min-w-0 flex-1">
+        <slot />
+      </div>
+
+      <section
+        v-if="!cookie"
+        aria-label="Настройки cookie"
+        class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-default bg-default px-3 py-2"
+      >
+        <p class="min-w-0 text-sm">Для настроек интерфейса используются локальные файлы cookie.</p>
+        <div class="flex flex-wrap items-center gap-2">
+          <B24Button label="Принять" color="air-tertiary-no-accent" @click="cookie = 'accepted'" />
+          <B24Button label="Отклонить" color="air-tertiary-no-accent" @click="cookie = 'declined'" />
+        </div>
+      </section>
+    </div>
 
     <NotificationsSlideover />
   </B24DashboardGroup>
