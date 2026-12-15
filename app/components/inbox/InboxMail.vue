@@ -165,9 +165,9 @@ function onSubmit() {
             :b24ui="{ base: 'p-0 resize-none' }"
           />
 
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <input ref="file" type="file" hidden @change="attached = ($event.target as HTMLInputElement).files?.[0]?.name || ''">
-            <small v-if="attached">{{ attached }}</small>
+            <small v-if="attached" class="min-w-0 max-w-full break-all">{{ attached }}</small>
             <B24Tooltip text="Прикрепить файл">
               <B24Button
                 color="air-tertiary-no-accent"
@@ -176,7 +176,7 @@ function onSubmit() {
               />
             </B24Tooltip>
 
-            <div class="flex items-center justify-end gap-2">
+            <div class="ml-auto flex max-w-full flex-wrap items-center justify-end gap-2">
               <B24Button
                 color="air-tertiary-no-accent"
                 label="Сохранить черновик"
