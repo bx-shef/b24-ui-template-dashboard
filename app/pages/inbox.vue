@@ -95,7 +95,7 @@ const isMobile = breakpoints.smaller('lg')
         </template>
 
         <template #right>
-          <B24Button size="sm" color="air-primary" label="Написать" @click="compose = true" />
+          <B24Button size="sm" color="air-primary" label="Написать" class="dashboard-compose-button" @click="compose = true" />
           <B24Tabs
             v-model="selectedTab"
             :items="tabItems"

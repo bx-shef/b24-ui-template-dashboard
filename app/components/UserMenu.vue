@@ -7,15 +7,6 @@ defineProps<{
 }>()
 
 const colorMode = useColorMode()
-const palette = useLocalStorage('dashboard:palette', { primary: 'blue', neutral: 'zinc' }, { initOnMounted: true })
-watchEffect(() => {
-  if (!import.meta.client) return
-  document.documentElement.style.setProperty('--ui-color-accent-main-primary', `var(--color-${palette.value.primary}-500)`)
-  document.documentElement.style.setProperty('--ui-color-base-3', `var(--color-${palette.value.neutral}-500)`)
-})
-const colors = ['red', 'orange', 'amber', 'yellow', 'lime', 'green', 'emerald', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose']
-const neutrals = ['slate', 'gray', 'zinc', 'neutral', 'stone', 'taupe', 'mauve', 'mist', 'olive']
-
 const profile = useLocalStorage<{ name?: string, avatar?: string }>('dashboard:profile', {}, { initOnMounted: true })
 const user = computed(() => ({
   name: profile.value.name || 'Анна Коваль',
@@ -24,7 +15,6 @@ const user = computed(() => ({
 
 type MenuItem = DropdownMenuItem
   | (DropdownMenuItem & { slot: 'resource', icon: string })
-  | (DropdownMenuItem & { slot: 'chip', chip: string })
 
 const items = computed<MenuItem[][]>(() => ([[{
   type: 'label',
@@ -43,51 +33,6 @@ const items = computed<MenuItem[][]>(() => ([[{
   icon: 'i-bx24-outline-settings',
   to: '/settings'
 }], [{
-  label: 'Тема',
-  slot: 'resource',
-  icon: 'i-bx24-outline-palette',
-  children: [{
-    label: 'Акцент',
-    slot: 'chip',
-    chip: palette.value.primary,
-    content: {
-      align: 'center',
-      collisionPadding: 16
-    },
-    children: colors.map(color => ({
-      label: color,
-      chip: color,
-      slot: 'chip',
-      checked: palette.value.primary === color,
-      type: 'checkbox',
-      onSelect: (e) => {
-        e.preventDefault()
-
-        palette.value.primary = color
-      }
-    }))
-  }, {
-    label: 'Нейтральный',
-    slot: 'chip',
-    chip: palette.value.neutral === 'neutral' ? 'old-neutral' : palette.value.neutral,
-    content: {
-      align: 'end',
-      collisionPadding: 16
-    },
-    children: neutrals.map(color => ({
-      label: color,
-      chip: color === 'neutral' ? 'old-neutral' : color,
-      slot: 'chip',
-      type: 'checkbox',
-      checked: palette.value.neutral === color,
-      onSelect: (e) => {
-        e.preventDefault()
-
-        palette.value.neutral = color
-      }
-    }))
-  }]
-}, {
   label: 'Оформление',
   slot: 'resource',
   icon: 'i-bx24-outline-contrast',
@@ -207,16 +152,5 @@ const items = computed<MenuItem[][]>(() => ([[{
       <B24Icon v-if="item.icon" :name="item.icon" class="size-5 shrink-0" />
     </template>
 
-    <template #chip-leading="{ item }">
-      <div class="inline-flex items-center justify-center shrink-0 size-5">
-        <span
-          class="rounded-full ring ring-bg bg-(--chip-light) dark:bg-(--chip-dark) size-2"
-          :style="{
-            '--chip-light': `var(--color-${item.chip}-500)`,
-            '--chip-dark': `var(--color-${item.chip}-400)`
-          }"
-        />
-      </div>
-    </template>
   </B24DropdownMenu>
 </template>

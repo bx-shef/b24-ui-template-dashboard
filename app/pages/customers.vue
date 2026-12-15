@@ -103,13 +103,13 @@ const columns: TableColumn<User>[] = [
           : table.getIsAllPageRowsSelected(),
         'onUpdate:modelValue': (value: boolean | 'indeterminate') =>
           table.toggleAllPageRowsSelected(!!value),
-        'ariaLabel': 'Выбрать все'
+        'aria-label': 'Выбрать все'
       }),
     cell: ({ row }) =>
       h(B24Checkbox, {
         'modelValue': row.getIsSelected(),
         'onUpdate:modelValue': (value: boolean | 'indeterminate') => row.toggleSelected(!!value),
-        'ariaLabel': 'Выбрать строку'
+        'aria-label': 'Выбрать строку'
       })
   },
   {
@@ -344,6 +344,7 @@ const pagination = ref({
 
         <div class="flex items-center gap-1.5">
           <B24Pagination
+            class="customer-pagination"
             :page="(table?.tableApi?.getState().pagination.pageIndex || 0) + 1"
             :items-per-page="table?.tableApi?.getState().pagination.pageSize"
             :total="table?.tableApi?.getFilteredRowModel().rows.length"
