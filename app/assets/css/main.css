@@ -9,3 +9,14 @@
 }
 
 body { background: var(--ui-color-bg-content-primary); color: var(--ui-color-base-1); }
+
+/* Preserve the standard accent while keeping text on the selected surface readable. */
+.menu-item-vertical-active {
+  background-color: var(--ui-color-accent-main-primary);
+  color: var(--ui-color-base-black-fixed);
+}
+
+.dashboard-compose-button:not(:disabled),
+.customer-pagination [aria-current='page'] {
+  color: var(--ui-color-base-black-fixed);
+}
