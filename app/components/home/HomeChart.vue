@@ -62,6 +62,7 @@ const total = computed(() => data.value.reduce((acc: number, { amount }) => acc 
 
     <B24Chart
       type="area"
+      :area-fill-opacity="0.16"
       curve="monotone"
       :data="data"
       index="date"

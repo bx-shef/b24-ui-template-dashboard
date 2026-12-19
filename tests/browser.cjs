@@ -96,6 +96,9 @@ async function verify(browser, width, colorScheme) {
     await revenue.waitFor()
     const dateLabels = revenue.locator('[data-ts-key^="x-tick-label"]')
     await dateLabels.first().waitFor()
+    const gradientStops = revenue.locator('linearGradient stop')
+    await gradientStops.first().waitFor({ state: 'attached' })
+    assert.deepEqual(await gradientStops.evaluateAll(stops => stops.slice(0, 2).map(stop => Number(stop.getAttribute('stop-opacity')))), [0.16, 0.02], 'Заливка должна сохранять читаемость линии')
     const chartHeight = width < 768 ? 240 : 360
     assert.ok(Math.abs((await revenue.boundingBox()).height - chartHeight) <= 2, 'График должен иметь высоту для текущего экрана')
     assert.ok(await dateLabels.evaluateAll(labels => {
