@@ -92,6 +92,21 @@ async function verify(browser, width, colorScheme) {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
     await page.keyboard.press('Tab')
     assert.ok(await page.evaluate(() => document.activeElement !== document.body))
+    const revenue = page.getByRole('img', { name: 'Выручка' })
+    await revenue.waitFor()
+    const dateLabels = revenue.locator('[data-ts-key^="x-tick-label"]')
+    await dateLabels.first().waitFor()
+    const gradientStops = revenue.locator('linearGradient stop')
+    await gradientStops.first().waitFor({ state: 'attached' })
+    assert.deepEqual(await gradientStops.evaluateAll(stops => stops.slice(0, 2).map(stop => Number(stop.getAttribute('stop-opacity')))), [0.16, 0.02], 'Заливка должна сохранять читаемость линии')
+    const chartHeight = width < 768 ? 240 : 360
+    assert.ok(Math.abs((await revenue.boundingBox()).height - chartHeight) <= 2, 'График должен иметь высоту для текущего экрана')
+    assert.ok(await dateLabels.evaluateAll(labels => {
+      const visible = labels.map(label => label.getBoundingClientRect()).filter(rect => rect.width > 0)
+      const plot = labels[0]?.ownerSVGElement?.getBoundingClientRect()
+      return plot && visible.length > 1 && visible.every((rect, i) =>
+        rect.left >= plot.left - 1 && rect.right <= plot.right + 1 && (i === 0 || visible[i - 1].right <= rect.left + 1))
+    }), 'Метки дат должны помещаться в графике и не перекрываться')
     const period = page.getByRole('combobox', { name: 'Группировка отчёта' })
     for (const control of [dateRange, period]) {
       const { x, width: controlWidth } = await control.boundingBox()
