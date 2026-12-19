@@ -92,6 +92,15 @@ async function verify(browser, width, colorScheme) {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
     await page.keyboard.press('Tab')
     assert.ok(await page.evaluate(() => document.activeElement !== document.body))
+    const revenue = page.getByRole('img', { name: 'Выручка' })
+    await revenue.waitFor()
+    const dateLabels = revenue.locator('[data-ts-key^="x-tick-label"]')
+    await dateLabels.first().waitFor()
+    assert.ok((await revenue.boundingBox()).height >= 235, 'График должен оставлять место для меток дат')
+    assert.ok(await dateLabels.evaluateAll(labels => {
+      const visible = labels.map(label => label.getBoundingClientRect()).filter(rect => rect.width > 0)
+      return visible.length > 1 && visible.every((rect, i) => i === 0 || visible[i - 1].right <= rect.left + 1)
+    }), 'Метки дат не должны перекрываться')
     const period = page.getByRole('combobox', { name: 'Группировка отчёта' })
     for (const control of [dateRange, period]) {
       const { x, width: controlWidth } = await control.boundingBox()

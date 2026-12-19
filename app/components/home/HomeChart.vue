@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import { eachDayOfInterval, eachWeekOfInterval, eachMonthOfInterval, format } from 'date-fns'
 import { ru } from 'date-fns/locale'
+import { useMediaQuery } from '@vueuse/core'
 import type { Period, Range } from '~/types'
 
 const props = defineProps<{
   period: Period
   range: Range
 }>()
+
+const isWide = useMediaQuery('(min-width: 48rem)', { ssrWidth: 1152 })
+const chartHeight = computed(() => isWide.value ? 360 : 240)
 
 type DataRecord = {
   date: string
@@ -62,11 +66,10 @@ const total = computed(() => data.value.reduce((acc: number, { amount }) => acc 
       :data="data"
       index="date"
       :categories="[{ key: 'amount', label: 'Выручка' }]"
-      :x-axis="false"
       :y-axis="false"
       :grid="true"
       :format="formatNumber"
-      :aspect-ratio="3"
+      :height="chartHeight"
       :initial-width="1152"
       class="-my-px"
       aria-label="Выручка"
