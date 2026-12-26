@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
 
-import { build } from '~/utils/templateRuntime'
-const sourceUrl = 'https://github.com/bx-shef/b24-ui-template-dashboard/tree/' + (build.sourceSha || 'port/literal-upstream-dashboard')
+const sourceUrl = 'https://github.com/bx-shef/b24-ui-template-dashboard/blob/main'
 const route = useRoute()
 
 const open = ref(false)

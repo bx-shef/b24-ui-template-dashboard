@@ -16,7 +16,7 @@
 [Открыть Dashboard](https://dashboard.templates.bx-shef.by/) · [Репозиторий BX-SHEF](https://github.com/bx-shef/b24-ui-template-dashboard) · [Запустить локально](#запуск) · [Мобильный экран](screenshots/mobile.png) · [Адаптировать с MCP и Skills](AGENTS.md) · [Карта проекта](docs/project-map.md)
 
 ```sh
-git clone https://github.com/bx-shef/b24-ui-template-dashboard.git
+git clone --branch main https://github.com/bx-shef/b24-ui-template-dashboard.git
 cd b24-ui-template-dashboard
 ```
 
