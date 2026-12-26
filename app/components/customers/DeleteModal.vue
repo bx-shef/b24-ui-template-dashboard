@@ -8,7 +8,7 @@ withDefaults(defineProps<{
 const emit = defineEmits<{ confirm: [] }>()
 const open = ref(false)
 
-async function onSubmit() {
+function onSubmit() {
   emit('confirm')
   open.value = false
 }
@@ -17,26 +17,17 @@ async function onSubmit() {
 <template>
   <B24Modal
     v-model:open="open"
-    :title="`Удалить клиентов (${count})`"
-    :description="`Подтвердите удаление выбранных клиентов.`"
+    :title="`Удалить клиентов из списка (${count})?`"
+    description="Выбранные записи исчезнут из списка в этом браузере. Отменить удаление нельзя."
+    :confirm="{
+      warning: true,
+      actions: [
+        { key: 'cancel', label: 'Отмена' },
+        { key: 'confirm', label: 'Удалить' }
+      ]
+    }"
+    @confirm="onSubmit"
   >
     <slot />
-
-    <template #body>
-      <div class="flex justify-end gap-2">
-        <B24Button
-          label="Отмена"
-          color="air-tertiary-no-accent"
-          @click="open = false"
-        />
-        <B24Button
-          label="Удалить"
-          color="air-primary-alert"
-
-          loading-auto
-          @click="onSubmit"
-        />
-      </div>
-    </template>
   </B24Modal>
 </template>
