@@ -5,8 +5,9 @@ const sourceUrl = 'https://github.com/bx-shef/b24-ui-template-dashboard/blob/mai
 const route = useRoute()
 
 const open = ref(false)
+const { unreadMails } = useInbox()
 
-const links = [[{
+const links = computed(() => [[{
   label: 'Обзор',
   icon: 'i-bx24-outline-home',
   to: '/',
@@ -17,7 +18,7 @@ const links = [[{
   label: 'Входящие',
   icon: 'i-bx24-outline-mail',
   to: '/inbox',
-  badge: '4',
+  badge: unreadMails.value.length || undefined,
   onSelect: () => {
     open.value = false
   }
@@ -70,12 +71,12 @@ const links = [[{
   icon: 'i-bx24-outline-info-circle',
   to: 'https://github.com/bx-shef/b24-ui-template-dashboard',
   target: '_blank'
-}]] satisfies NavigationMenuItem[][]
+}]] satisfies NavigationMenuItem[][])
 
 const groups = computed(() => [{
   id: 'links',
   label: 'Перейти',
-  items: links.flat()
+  items: links.value.flat()
 }, {
   id: 'code',
   label: 'Исходники',

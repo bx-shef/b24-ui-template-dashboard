@@ -85,6 +85,7 @@ function onSubmit() {
       <template #right>
         <B24Tooltip text="Архивировать">
           <B24Button
+            aria-label="Архивировать"
             icon="i-bx24-outline-mail"
             color="air-tertiary-no-accent"
             @click="emits('archive')"
@@ -98,6 +99,7 @@ function onSubmit() {
 
         <B24DropdownMenu :items="dropdownItems">
           <B24Button
+            aria-label="Действия с письмом"
             icon="i-bx24-outline-more-vertical-l"
             color="air-tertiary-no-accent"
 
