@@ -68,10 +68,10 @@ const columns: TableColumn<Sale>[] = [
       const color = {
         paid: 'air-primary-success' as const,
         failed: 'air-primary-alert' as const,
-        refunded: 'air-secondary-no-accent' as const
+        refunded: 'air-secondary' as const
       }[row.getValue('status') as string]
 
-      return h(B24Badge, { class: 'capitalize', variant: 'subtle', color }, () =>
+      return h(B24Badge, { color }, () =>
         ({ paid: 'Оплачен', failed: 'Ошибка', refunded: 'Возврат' })[row.original.status]
       )
     }
@@ -106,7 +106,7 @@ const columns: TableColumn<Sale>[] = [
       base: 'table-fixed border-separate border-spacing-0',
       thead: '[&>tr]:bg-elevated/50 [&>tr]:after:content-none',
       tbody: '[&>tr]:last:[&>td]:border-b-0',
-      th: 'first:rounded-l-lg last:rounded-r-lg border-y border-default first:border-l last:border-r',
+      th: 'h-[52px] first:rounded-l-lg last:rounded-r-lg border-y border-default first:border-l last:border-r',
       td: 'border-b border-default'
     }"
   />

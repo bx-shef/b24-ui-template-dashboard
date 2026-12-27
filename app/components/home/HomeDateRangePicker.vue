@@ -101,7 +101,7 @@ const selectRange = (range: { days?: number, months?: number, years?: number }) 
       </span>
 
       <template #trailing>
-        <B24Icon name="i-bx24-outline-chevron-down-l" class="shrink-0 text-dimmed size-5 group-data-[state=open]:rotate-180 transition-transform duration-200" />
+        <B24Icon name="i-bx24-outline-chevron-down-l" class="shrink-0 text-muted size-5 group-data-[state=open]:rotate-180 transition-transform duration-200" />
       </template>
     </B24Button>
 

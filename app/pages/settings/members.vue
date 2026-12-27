@@ -39,10 +39,10 @@ const filteredMembers = computed(() => {
       <B24Modal v-model:open="inviteOpen" title="Пригласить в демокоманду" description="Профиль создаётся в этом браузере.">
         <B24Button
         label="Пригласить"
-        color="air-tertiary-no-accent"
-        class="w-fit lg:ms-auto"
+        color="air-primary"
+        class="dashboard-action w-fit lg:ms-auto"
       />
-        <template #body><form class="flex gap-2" @submit.prevent="invite"><B24Input v-model="email" type="email" required placeholder="Адрес коллеги" /><B24Button type="submit" label="Добавить" color="air-primary" /></form></template>
+        <template #body><form class="flex flex-wrap gap-2" @submit.prevent="invite"><B24Input v-model="email" type="email" required placeholder="Адрес коллеги" /><B24Button type="submit" label="Добавить" color="air-primary" /></form></template>
       </B24Modal>
     </B24PageCard>
 

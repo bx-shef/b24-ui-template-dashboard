@@ -57,7 +57,7 @@ const items = computed<DropdownMenuItem[][]>(() => {
       class="data-[state=open]:bg-elevated"
       :class="[!collapsed && 'py-2']"
       :b24ui="{
-        trailingIcon: 'text-dimmed'
+        trailingIcon: 'text-muted'
       }"
     />
   </B24DropdownMenu>

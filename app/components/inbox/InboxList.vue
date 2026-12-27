@@ -54,7 +54,7 @@ defineShortcuts({
         :aria-label="mail.subject"
         class="block w-full text-left p-4 sm:px-6 text-sm cursor-pointer border-l-2 transition-colors"
         :class="[
-          mail.unread ? 'text-highlighted' : 'text-toned',
+          mail.unread ? 'text-highlighted' : 'text-muted',
           selectedMail && selectedMail.id === mail.id
             ? 'border-primary bg-primary/10'
             : 'border-bg hover:border-primary hover:bg-primary/5'
@@ -73,7 +73,7 @@ defineShortcuts({
         <p class="truncate" :class="[mail.unread && 'font-semibold']">
           {{ mail.subject }}
         </p>
-        <p class="text-dimmed line-clamp-1">
+        <p class="text-muted line-clamp-1">
           {{ mail.body }}
         </p>
       </button>

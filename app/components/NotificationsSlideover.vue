@@ -12,6 +12,7 @@ const { data: notifications } = await useFetch<Notification[]>('/api/notificatio
   <B24Slideover
     v-model:open="isNotificationsSlideoverOpen"
     title="Уведомления"
+    :b24ui="{ content: 'bg-(--ui-color-bg-content-primary)!' }"
   >
     <template #body>
       <NuxtLink
@@ -44,7 +45,7 @@ const { data: notifications } = await useFetch<Notification[]>('/api/notificatio
             />
           </p>
 
-          <p class="text-dimmed">
+          <p class="text-muted">
             {{ notification.body }}
           </p>
         </div>
