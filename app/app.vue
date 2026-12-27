@@ -1,9 +1,17 @@
 <script setup lang="ts">
 import { ru } from '@bxshefby/b24ui-nuxt/locale'
+import { pageMeta } from './page-meta'
+
 const route = useRoute()
-const canonical = computed(() => new URL(route.path, 'https://dashboard.templates.bx-shef.by').href)
-useHead(() => ({ link: [{ rel: 'canonical', href: canonical.value }] }))
-useSeoMeta({ ogUrl: () => canonical.value })
+const meta = computed(() => pageMeta(route.path))
+useHead(() => ({ link: [{ rel: 'canonical', href: meta.value.url }] }))
+useSeoMeta({
+  title: () => meta.value.title,
+  description: () => meta.value.description,
+  ogTitle: () => meta.value.title,
+  ogDescription: () => meta.value.description,
+  ogUrl: () => meta.value.url
+})
 </script>
 <template>
   <B24App :locale="ru" :toaster="{ position: 'bottom-right' }">

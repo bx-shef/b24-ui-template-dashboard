@@ -1,3 +1,7 @@
+# Dashboard
+
+«Лавка заказов» — шаблон на Nuxt с Битрикс24 UI для разработчиков, которые создают рабочее место команды интернет-магазина. В демо можно посмотреть выручку, разобрать письма и отфильтровать клиентов.
+
 <p align="center">
   <a href="https://dashboard.templates.bx-shef.by/"><img src="screenshots/readme-cover.webp" width="100%" alt="Dashboard — шаблон на Битрикс24 UI. На экране приложения видны ключевые показатели, график выручки и последние оплаты."></a>
 </p>
@@ -8,8 +12,6 @@
   <a href="package.json"><img src="https://img.shields.io/badge/Node.js-24-4B3CD0?style=flat&amp;labelColor=121118" alt="Node.js 24"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/bx-shef/b24-ui-template-dashboard?style=flat&amp;labelColor=121118&amp;color=4B3CD0" alt="Лицензия MIT"></a>
 </p>
-
-# Dashboard
 
 Готовый шаблон приложения на Nuxt и Битрикс24 UI. На главной можно посмотреть выручку за выбранный период, во входящих — ответить на письмо, а в разделе «Клиенты» — найти контакт.
 

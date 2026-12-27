@@ -10,26 +10,19 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'ru' },
-      title: 'Заказы интернет-магазина · Лавка заказов',
+      link: [
+        { rel: 'icon', href: '/favicon.ico' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }
+      ],
       meta: [
-        {
-          name: 'description',
-          content:
-            'Рабочее место интернет-магазина с графиком выручки, входящей почтой, клиентской базой и настройками команды.'
-        },
-        { property: 'og:title', content: 'Заказы интернет-магазина · Лавка заказов' },
-        {
-          property: 'og:description',
-          content:
-            'Рабочее место интернет-магазина с графиком выручки, входящей почтой, клиентской базой и настройками команды.'
-        },
+        { name: 'theme-color', content: '#087bda' },
         { property: 'og:type', content: 'website' },
         { property: 'og:locale', content: 'ru_RU' },
         { property: 'og:site_name', content: 'Лавка заказов' },
         { property: 'og:image', content: 'https://dashboard.templates.bx-shef.by/og.png' },
         { property: 'og:image:width', content: '1200' },
         { property: 'og:image:height', content: '630' },
-        { property: 'og:image:alt', content: 'Заказы интернет-магазина — Торговля' },
+        { property: 'og:image:alt', content: 'Заказы интернет-магазина — Лавка заказов' },
         { name: 'twitter:card', content: 'summary_large_image' }
       ],
       script: [
