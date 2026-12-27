@@ -1,45 +1,11 @@
 <script setup lang="ts">
 import { h, resolveComponent } from 'vue'
 import type { TableColumn } from '@bxshefby/b24ui-nuxt'
-import type { Period, Range, Sale } from '~/types'
+import type { Sale } from '~/types'
 
-const props = defineProps<{
-  period: Period
-  range: Range
-}>()
+defineProps<{ data: Sale[] }>()
 
 const B24Badge = resolveComponent('B24Badge')
-
-const sampleEmails = [
-  'james.anderson@example.com',
-  'mia.white@example.com',
-  'william.brown@example.com',
-  'emma.davis@example.com',
-  'ethan.harris@example.com'
-]
-
-const { data } = await useAsyncData('sales', async () => {
-  const sales: Sale[] = []
-  const currentDate = new Date()
-
-  for (let i = 0; i < 5; i++) {
-    const hoursAgo = randomInt(0, 48)
-    const date = new Date(currentDate.getTime() - hoursAgo * 3600000)
-
-    sales.push({
-      id: (4600 - i).toString(),
-      date: date.toISOString(),
-      status: randomFrom(['paid', 'failed', 'refunded']),
-      email: randomFrom(sampleEmails),
-      amount: randomInt(100, 1000)
-    })
-  }
-
-  return sales.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-}, {
-  watch: [() => props.period, () => props.range],
-  default: () => []
-})
 
 const columns: TableColumn<Sale>[] = [
   {
@@ -52,7 +18,7 @@ const columns: TableColumn<Sale>[] = [
     header: 'Дата',
     cell: ({ row }) => {
       return new Date(row.getValue('date')).toLocaleString('ru-RU', {
-        timeZone: reportTimeZone,
+        timeZone: 'UTC',
         day: 'numeric',
         month: 'short',
         hour: '2-digit',

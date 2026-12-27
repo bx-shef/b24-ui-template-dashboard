@@ -92,6 +92,12 @@ async function verify(browser, width, colorScheme) {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
     await page.keyboard.press('Tab')
     assert.ok(await page.evaluate(() => document.activeElement !== document.body))
+    await page.getByText(/Демонстрационные данные/).first().waitFor()
+    const amounts = page.locator('[data-revenue]')
+    const total = await page.locator('[data-revenue=card]').innerText()
+    assert.match(total, /[0-9].*BYN/)
+    assert.deepEqual(await amounts.allInnerTexts(), [total, total])
+    const sales = await page.locator('tbody').first().innerText()
     const revenue = page.getByRole('img', { name: 'Выручка' })
     await revenue.waitFor()
     const dateLabels = revenue.locator('[data-ts-key^="x-tick-label"]')
@@ -122,6 +128,8 @@ async function verify(browser, width, colorScheme) {
     await period.click()
     await page.getByRole('option', { name: 'По неделям' }).click()
     assert.match(await period.innerText(), /По неделям/i)
+    assert.deepEqual(await amounts.allInnerTexts(), [total, total])
+    assert.equal(await page.locator('tbody').first().innerText(), sales)
     const weekBounds = await period.boundingBox()
     assert.ok(weekBounds.x >= 0 && weekBounds.x + weekBounds.width <= width)
     await assertIcon(
@@ -153,6 +161,21 @@ async function verify(browser, width, colorScheme) {
       await page.keyboard.press('Escape')
       await page.keyboard.press('Escape')
     }
+    await visit('/')
+    await page.locator('[data-revenue=chart]').waitFor()
+    assert.deepEqual(await amounts.allInnerTexts(), [total, total])
+    assert.equal(await page.locator('tbody').first().innerText(), sales)
+    await visit('/settings/security')
+    await page.getByRole('button', { name: /^Сбросить (данные демо|демоданные)$/ }).click()
+    const reset = page.getByRole('button', { name: 'Сбросить', exact: true })
+    await reset.waitFor()
+    await reset.evaluate(button => Promise.allSettled(button.closest('[role="dialog"], [role="alertdialog"]').getAnimations().map(animation => animation.finished)))
+    const bottomGap = await reset.evaluate(button =>
+      button.closest('[role="dialog"], [role="alertdialog"]').getBoundingClientRect().bottom - button.getBoundingClientRect().bottom)
+    assert.ok(Math.abs(bottomGap - (width < 640 ? 16 : 24)) < 1)
+
+    await page.getByRole('button', { name: 'Отмена', exact: true }).click()
+    await reset.waitFor({ state: 'hidden' })
     await visit('/customers')
     if (width === 1440) {
       await assertAccent(page.locator('.customer-pagination [aria-current="page"]').first(), { text: true })

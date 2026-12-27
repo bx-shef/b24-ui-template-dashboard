@@ -103,12 +103,14 @@ const isMobile = breakpoints.smaller('lg')
 
     <B24Modal v-model:open="compose" title="Новое письмо">
       <template #body>
-        <form class="grid gap-3" @submit.prevent="saveMail">
+        <form id="compose-mail" class="grid gap-3" @submit.prevent="saveMail">
           <B24Input v-model="recipient" type="email" required placeholder="Адрес получателя" />
           <B24Input v-model="subject" required placeholder="Тема письма" />
           <B24Textarea v-model="message" required placeholder="Текст письма" />
-          <B24Button type="submit" label="Сохранить письмо" color="air-primary" />
         </form>
+      </template>
+      <template #footer>
+        <B24Button class="dashboard-action max-md:self-end" type="submit" form="compose-mail" label="Сохранить письмо" color="air-primary" />
       </template>
     </B24Modal>
     <ClientOnly>

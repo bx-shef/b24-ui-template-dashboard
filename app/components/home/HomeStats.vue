@@ -1,66 +1,7 @@
 <script setup lang="ts">
-import type { Period, Range, Stat } from '~/types'
+import type { Stat } from '../../types'
 
-const props = defineProps<{
-  period: Period
-  range: Range
-}>()
-
-function formatCurrency(value: number): string {
-  return value.toLocaleString('ru-RU', {
-    style: 'currency',
-    currency: 'BYN',
-    maximumFractionDigits: 0
-  })
-}
-
-const baseStats = [{
-  title: 'Клиенты',
-  icon: 'i-bx24-outline-group',
-  minValue: 400,
-  maxValue: 1000,
-  minVariation: -15,
-  maxVariation: 25
-}, {
-  title: 'Конверсии',
-  icon: 'i-bx24-outline-graphs-pie',
-  minValue: 1000,
-  maxValue: 2000,
-  minVariation: -10,
-  maxVariation: 20
-}, {
-  title: 'Выручка',
-  icon: 'i-bx24-outline-money',
-  minValue: 200000,
-  maxValue: 500000,
-  minVariation: -20,
-  maxVariation: 30,
-  formatter: formatCurrency
-}, {
-  title: 'Заказы',
-  icon: 'i-bx24-outline-shopping-cart',
-  minValue: 100,
-  maxValue: 300,
-  minVariation: -5,
-  maxVariation: 15
-}]
-
-const { data: stats } = await useAsyncData<Stat[]>('stats', async () => {
-  return baseStats.map((stat) => {
-    const value = randomInt(stat.minValue, stat.maxValue)
-    const variation = randomInt(stat.minVariation, stat.maxVariation)
-
-    return {
-      title: stat.title,
-      icon: stat.icon,
-      value: stat.formatter ? stat.formatter(value) : value,
-      variation
-    }
-  })
-}, {
-  watch: [() => props.period, () => props.range],
-  default: () => []
-})
+defineProps<{ stats: Stat[] }>()
 </script>
 
 <template>
@@ -81,7 +22,7 @@ const { data: stats } = await useAsyncData<Stat[]>('stats', async () => {
       class="lg:rounded-none first:rounded-l-lg last:rounded-r-lg hover:z-1"
     >
       <div class="flex flex-wrap items-center gap-1">
-        <span class="text-base sm:text-xl font-semibold text-highlighted">
+        <span :data-revenue="stat.title === 'Выручка' ? 'card' : undefined" class="text-base sm:text-xl font-semibold text-highlighted">
           {{ stat.value }}
         </span>
 
