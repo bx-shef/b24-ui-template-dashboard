@@ -79,9 +79,20 @@ const validate = (state: Partial<PasswordSchema>): FormError[] => {
       class="bg-linear-to-tl from-error/10 from-5% to-default"
     >
       <template #footer>
-        <B24Modal v-model:open="confirmReset" title="Сбросить локальные данные?" description="Сохранённые ответы, клиенты и настройки будут удалены.">
+        <B24Modal
+          v-model:open="confirmReset"
+          title="Сбросить данные демо?"
+          description="Письма, клиенты и настройки вернутся к исходному состоянию. Отменить сброс нельзя."
+          :confirm="{
+            warning: true,
+            actions: [
+              { key: 'cancel', label: 'Отмена' },
+              { key: 'confirm', label: 'Сбросить' }
+            ]
+          }"
+          @confirm="reset"
+        >
           <B24Button label="Сбросить данные демо" color="air-primary-alert" />
-          <template #body><B24Button label="Подтвердить сброс" color="air-primary-alert" @click="reset" /></template>
         </B24Modal>
       </template>
     </B24PageCard>

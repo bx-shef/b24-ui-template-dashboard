@@ -32,6 +32,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 
     <template #body>
       <B24Form
+        id="create-customer"
         :schema="schema"
         :state="state"
         class="space-y-4"
@@ -43,19 +44,11 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         <B24FormField label="Эл. почта" name="email">
           <B24Input v-model="state.email" placeholder="john.doe@example.com" class="w-full" />
         </B24FormField>
-        <div class="flex justify-end gap-2">
-          <B24Button
-            label="Отмена"
-            color="air-tertiary-no-accent"
-            @click="open = false"
-          />
-          <B24Button
-            label="Создать"
-            color="air-primary"
-            type="submit"
-          />
-        </div>
       </B24Form>
+    </template>
+    <template #footer>
+      <B24Button label="Отмена" color="air-tertiary-no-accent" @click="open = false" />
+      <B24Button class="dashboard-action" form="create-customer" label="Создать" color="air-primary" type="submit" />
     </template>
   </B24Modal>
 </template>

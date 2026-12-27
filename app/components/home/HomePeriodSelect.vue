@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { eachDayOfInterval } from 'date-fns'
+import { reportLength } from '../../utils/report'
 import type { Period, Range } from '~/types'
 
 const model = defineModel<Period>({ required: true })
@@ -8,16 +8,16 @@ const props = defineProps<{
   range: Range
 }>()
 
-const days = computed(() => eachDayOfInterval(props.range))
+const days = computed(() => reportLength(props.range, reportTimeZone))
 
 const periods = computed<Period[]>(() => {
-  if (days.value.length <= 8) {
+  if (days.value <= 8) {
     return [
       'daily'
     ]
   }
 
-  if (days.value.length <= 31) {
+  if (days.value <= 31) {
     return [
       'daily',
       'weekly'

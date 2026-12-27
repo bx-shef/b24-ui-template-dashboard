@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { DateValue } from '@internationalized/date'
 import { useMediaQuery } from '@vueuse/core'
-import { DateFormatter, fromDate, toCalendarDate, today } from '@internationalized/date'
+import { DateFormatter, fromDate, toCalendarDate } from '@internationalized/date'
+import { presetRange, type Preset } from '../../utils/report'
 import type { Range } from '~/types'
 
 const wide = useMediaQuery('(min-width: 680px)')
@@ -40,42 +41,15 @@ function updateCalendar(value: { start?: DateValue, end?: DateValue } | null | u
     }
   }
 }
-const isRangeSelected = (range: { days?: number, months?: number, years?: number }) => {
-  if (!selected.value.start || !selected.value.end) return false
 
-  const currentDate = today(reportTimeZone)
-  let startDate = currentDate.copy()
-
-  if (range.days) {
-    startDate = startDate.subtract({ days: range.days })
-  } else if (range.months) {
-    startDate = startDate.subtract({ months: range.months })
-  } else if (range.years) {
-    startDate = startDate.subtract({ years: range.years })
-  }
-
-  const selectedStart = reportDate(selected.value.start)
-  const selectedEnd = reportDate(selected.value.end)
-
-  return selectedStart.compare(startDate) === 0 && selectedEnd.compare(currentDate) === 0
+function isRangeSelected(range: Preset) {
+  const { start, end } = presetRange(range, reportTimeZone)
+  return reportDate(selected.value.start).compare(reportDate(start)) === 0
+    && reportDate(selected.value.end).compare(reportDate(end)) === 0
 }
 
-const selectRange = (range: { days?: number, months?: number, years?: number }) => {
-  const endDate = today(reportTimeZone)
-  let startDate = endDate.copy()
-
-  if (range.days) {
-    startDate = startDate.subtract({ days: range.days })
-  } else if (range.months) {
-    startDate = startDate.subtract({ months: range.months })
-  } else if (range.years) {
-    startDate = startDate.subtract({ years: range.years })
-  }
-
-  selected.value = {
-    start: startDate.toDate(reportTimeZone),
-    end: endDate.toDate(reportTimeZone)
-  }
+function selectRange(range: Preset) {
+  selected.value = presetRange(range, reportTimeZone)
 }
 </script>
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { sub } from 'date-fns'
+import { demoReport, presetRange } from '../utils/report'
 import type { DropdownMenuItem } from '@bxshefby/b24ui-nuxt'
 import type { Period, Range } from '~/types'
 
@@ -15,11 +15,9 @@ const items = [[{
   to: '/customers'
 }]] satisfies DropdownMenuItem[][]
 
-const range = useState<Range>('dashboard:range', () => {
-  const end = new Date()
-  return { start: sub(end, { days: 14 }), end }
-})
-const period = ref<Period>('daily')
+const range = useState<Range>('dashboard:range', () => presetRange({ days: 14 }, reportTimeZone))
+const period = useState<Period>('dashboard:period', () => 'daily')
+const report = computed(() => demoReport(range.value, reportTimeZone))
 </script>
 
 <template>
@@ -57,9 +55,10 @@ const period = ref<Period>('daily')
     </template>
 
     <template #body>
-      <HomeStats :period="period" :range="range" />
-      <HomeChart :period="period" :range="range" />
-      <HomeSales :period="period" :range="range" />
+      <p class="text-sm text-muted">Демонстрационные данные. Изменения показаны к предыдущему периоду той же длины.</p>
+      <HomeStats :stats="report.stats" />
+      <HomeChart :period="period" :days="report.days" />
+      <HomeSales :data="report.sales" />
     </template>
   </B24DashboardPanel>
 </template>
