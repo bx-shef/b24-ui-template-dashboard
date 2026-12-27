@@ -64,7 +64,7 @@ const { data: stats } = await useAsyncData<Stat[]>('stats', async () => {
 </script>
 
 <template>
-  <B24PageGrid class="lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-px">
+  <B24PageGrid class="grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-6 lg:gap-px">
     <B24PageCard
       v-for="(stat, index) in stats"
       :key="index"
@@ -73,15 +73,15 @@ const { data: stats } = await useAsyncData<Stat[]>('stats', async () => {
       to="/customers"
       variant="outline-no-accent"
       :b24ui="{
-        container: 'gap-y-1.5',
+        container: 'min-w-0 p-2 sm:p-4 gap-y-1.5',
         wrapper: 'items-start',
         leading: 'p-2.5 rounded-full bg-primary/10 ring ring-inset ring-primary/25 flex-col',
         title: 'font-normal text-muted text-xs uppercase'
       }"
       class="lg:rounded-none first:rounded-l-lg last:rounded-r-lg hover:z-1"
     >
-      <div class="flex items-center gap-2">
-        <span class="text-2xl font-semibold text-highlighted">
+      <div class="flex flex-wrap items-center gap-1">
+        <span class="text-base sm:text-xl font-semibold text-highlighted">
           {{ stat.value }}
         </span>
 

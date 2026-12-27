@@ -74,9 +74,9 @@ function onFileClick() {
       <B24Button
         form="settings"
         label="Сохранить изменения"
-        color="air-tertiary-no-accent"
+        color="air-primary"
         type="submit"
-        class="w-fit lg:ms-auto"
+        class="dashboard-action w-fit lg:ms-auto"
       />
     </B24PageCard>
 

@@ -100,7 +100,7 @@ const cookie = useCookie('cookie-consent')
       collapsible
       resizable
       class="bg-elevated/25"
-      :b24ui="{ footer: 'lg:border-t lg:border-default' }"
+      :b24ui="{ content: 'bg-(--ui-color-bg-content-primary)!', footer: 'lg:border-t lg:border-default' }"
     >
       <template #header="{ collapsed }">
         <TeamsMenu :collapsed="collapsed" />
@@ -145,7 +145,7 @@ const cookie = useCookie('cookie-consent')
       >
         <p class="min-w-0 text-sm">Для настроек интерфейса используются локальные файлы cookie.</p>
         <div class="flex flex-wrap items-center gap-2">
-          <B24Button label="Принять" color="air-tertiary-no-accent" @click="cookie = 'accepted'" />
+          <B24Button label="Принять" class="dashboard-action" color="air-primary" @click="cookie = 'accepted'" />
           <B24Button label="Отклонить" color="air-tertiary-no-accent" @click="cookie = 'declined'" />
         </div>
       </section>

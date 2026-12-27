@@ -130,7 +130,7 @@ const items = computed<MenuItem[][]>(() => ([[{
   <B24DropdownMenu
     :items="items"
     :content="{ align: 'center', collisionPadding: 12 }"
-    :b24ui="{ content: collapsed ? 'w-48' : 'w-(--reka-dropdown-menu-trigger-width)' }"
+    :b24ui="{ content: 'w-72 max-w-[calc(100vw-24px)] overflow-y-auto', itemLabel: 'whitespace-normal break-words' }"
   >
     <B24Button
       v-bind="{
@@ -144,7 +144,7 @@ const items = computed<MenuItem[][]>(() => ([[{
       :square="collapsed"
       class="data-[state=open]:bg-elevated"
       :b24ui="{
-        trailingIcon: 'text-dimmed'
+        trailingIcon: 'text-muted'
       }"
     />
 

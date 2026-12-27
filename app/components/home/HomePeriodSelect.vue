@@ -44,6 +44,6 @@ watch(periods, () => {
     aria-label="Группировка отчёта"
     :items="periods.map(value => ({ value, label: { daily: 'По дням', weekly: 'По неделям', monthly: 'По месяцам' }[value] }))"
     class="data-[state=open]:bg-elevated"
-    :b24ui="{ value: 'capitalize', itemLabel: 'capitalize', trailingIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200' }"
+    :b24ui="{ trailingIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200' }"
   />
 </template>

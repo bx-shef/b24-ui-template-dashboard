@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
 
-const links = [[{
+const links = [{
   label: 'Профиль',
   icon: 'i-bx24-outline-person',
   to: '/settings',
@@ -18,16 +18,16 @@ const links = [[{
   label: 'Безопасность',
   icon: 'i-bx24-outline-shield',
   to: '/settings/security'
-}], [{
+}, {
   label: 'Документация',
   icon: 'i-bx24-crm-book-open',
   to: 'https://b24-ui.bx-shef.by/',
   target: '_blank'
-}]] satisfies NavigationMenuItem[][]
+}] satisfies NavigationMenuItem[]
 </script>
 
 <template>
-  <B24DashboardPanel id="settings" :b24ui="{ body: 'lg:py-12' }">
+  <B24DashboardPanel id="settings" :b24ui="{ body: 'lg:py-6' }">
     <template #header>
       <B24DashboardNavbar title="Настройки">
         <template #leading>
@@ -37,12 +37,17 @@ const links = [[{
 
       <B24DashboardToolbar>
         <!-- NOTE: The `-mx-1` class is used to align with the `DashboardSidebarCollapse` button here. -->
-        <B24NavigationMenu :items="links" highlight class="-mx-1 flex-1" />
+        <B24NavigationMenu
+          :items="links"
+          highlight
+          class="-mx-1 min-w-0 flex-1 py-1"
+          :b24ui="{ list: 'flex-wrap gap-y-1', item: 'shrink-0' }"
+        />
       </B24DashboardToolbar>
     </template>
 
     <template #body>
-      <div class="flex flex-col gap-4 sm:gap-6 lg:gap-12 w-full lg:max-w-2xl mx-auto">
+      <div class="flex flex-col gap-4 sm:gap-6 lg:gap-12 w-full min-w-0 max-w-3xl">
         <NuxtPage />
       </div>
     </template>

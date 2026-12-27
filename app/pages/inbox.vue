@@ -74,7 +74,7 @@ const isMobile = breakpoints.smaller('lg')
       :max-size="480"
       resizable
     >
-      <B24DashboardNavbar title="Входящие">
+      <B24DashboardNavbar title="Входящие" :b24ui="{ title: 'text-lg' }">
         <template #leading>
           <B24DashboardSidebarCollapse />
         </template>
@@ -84,20 +84,21 @@ const isMobile = breakpoints.smaller('lg')
 
         <template #right>
           <B24Button size="sm" color="air-primary" label="Написать" class="dashboard-compose-button" @click="compose = true" />
-          <B24Tabs
-            v-model="selectedTab"
-            :items="tabItems"
-            :content="false"
-            size="xs"
-          />
         </template>
       </B24DashboardNavbar>
+      <B24Tabs
+        v-model="selectedTab"
+        class="shrink-0 px-3 pb-2"
+        :items="tabItems"
+        :content="false"
+        size="xs"
+      />
       <InboxList v-model="selectedMail" :mails="filteredMails" />
     </B24DashboardPanel>
 
     <InboxMail v-if="selectedMail && !isMobile" :mail="selectedMail" @close="selectedMail = null" @archive="archive(selectedMail)" @unread="markUnread(selectedMail)" />
     <div v-else class="hidden lg:flex flex-1 items-center justify-center">
-      <B24Icon name="i-bx24-outline-mail" class="size-32 text-dimmed" />
+      <B24Icon name="i-bx24-outline-mail" class="size-32 text-muted" />
     </div>
 
     <B24Modal v-model:open="compose" title="Новое письмо">

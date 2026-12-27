@@ -67,7 +67,7 @@ const total = computed(() => data.value.reduce((acc: number, { amount }) => acc 
       :data="data"
       index="date"
       :categories="[{ key: 'amount', label: 'Выручка' }]"
-      :y-axis="false"
+      :colors="['air-primary']"
       :grid="true"
       :format="formatNumber"
       :height="chartHeight"

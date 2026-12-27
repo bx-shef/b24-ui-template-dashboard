@@ -13,7 +13,14 @@ const important = useLocalStorage<number[]>('dashboard:important', [], { initOnM
 const muted = useLocalStorage<number[]>('dashboard:muted', [], { initOnMounted: true })
 const drafts = useLocalStorage<Record<string, string>>('dashboard:drafts', {}, { initOnMounted: true })
 const responses = useLocalStorage<Record<string, string[]>>('dashboard:responses', {}, { initOnMounted: true })
-const attached = ref('')
+const attachments = ref<Record<number, string>>({})
+const attached = computed(() => attachments.value[props.mail.id])
+function attach(event: Event) {
+  const input = event.target as HTMLInputElement
+  const name = input.files?.[0]?.name
+  if (name) attachments.value[props.mail.id] = name
+  input.value = ''
+}
 const file = ref<HTMLInputElement>()
 function toggle(list: Ref<number[]>) {
   list.value = list.value.includes(props.mail.id) ? list.value.filter(id => id !== props.mail.id) : [...list.value, props.mail.id]
@@ -45,28 +52,21 @@ const reply = computed({
 })
 const composer = useTemplateRef('composer')
 const focusReply = () => composer.value?.textareaRef?.focus()
-const loading = ref(false)
 
 function onSubmit() {
   if (!reply.value.trim()) return
   const id = props.mail.id
   const body = [reply.value.trim(), attached.value].filter(Boolean).join(' · ')
   responses.value[id] = [...(responses.value[id] || []), body]
-  attached.value = ''
-  loading.value = true
+  attachments.value[id] = ''
+  reply.value = ''
 
-  setTimeout(() => {
-    reply.value = ''
-
-    toast.add({
-      title: 'Ответ сохранён',
-      description: 'Ответ добавлен в демопереписку.',
-      icon: 'i-bx24-outline-circle-check',
-      color: 'air-primary-success'
-    })
-
-    loading.value = false
-  }, 1000)
+  toast.add({
+    title: 'Ответ сохранён',
+    description: 'Ответ добавлен в демопереписку.',
+    icon: 'i-bx24-outline-circle-check',
+    color: 'air-primary-success'
+  })
 }
 </script>
 
@@ -75,7 +75,7 @@ function onSubmit() {
     <B24DashboardNavbar :title="mail.subject" :toggle="false">
       <template #leading>
         <B24Button
-          icon="i-bx24-outline-cross-l"
+          aria-label="Закрыть письмо" icon="i-bx24-outline-cross-l"
           color="air-tertiary-no-accent"
           class="-ms-1.5"
           @click="emits('close')"
@@ -94,7 +94,7 @@ function onSubmit() {
         </B24Tooltip>
 
         <B24Tooltip text="Ответить">
-          <B24Button icon="i-bx24-outline-reply" color="air-tertiary-no-accent" @click="focusReply" />
+          <B24Button aria-label="Ответить" icon="i-bx24-outline-reply" color="air-tertiary-no-accent" @click="focusReply" />
         </B24Tooltip>
 
         <B24DropdownMenu :items="dropdownItems">
@@ -143,7 +143,7 @@ function onSubmit() {
     </div>
 
     <div class="pb-4 px-4 sm:px-6 shrink-0">
-      <B24Card variant="outline-no-accent" class="mt-auto" :b24ui="{ header: 'flex items-center gap-1.5 text-dimmed' }">
+      <B24Card variant="outline-no-accent" class="mt-auto" :b24ui="{ header: 'flex items-center gap-1.5 text-muted' }">
         <template #header>
           <B24Icon name="i-bx24-outline-reply" class="size-5" />
 
@@ -162,18 +162,17 @@ function onSubmit() {
             autoresize
             placeholder="Напишите ответ…"
             :rows="4"
-            :disabled="loading"
             class="w-full"
             :b24ui="{ base: 'p-0 resize-none' }"
           />
 
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <input ref="file" type="file" hidden @change="attached = ($event.target as HTMLInputElement).files?.[0]?.name || ''">
+            <input ref="file" type="file" hidden @change="attach">
             <small v-if="attached" class="min-w-0 max-w-full break-all">{{ attached }}</small>
             <B24Tooltip text="Прикрепить файл">
               <B24Button
                 color="air-tertiary-no-accent"
-                icon="i-bx24-outline-attach"
+                aria-label="Прикрепить файл" icon="i-bx24-outline-attach"
                 @click="file?.click()"
               />
             </B24Tooltip>
@@ -186,8 +185,7 @@ function onSubmit() {
               />
               <B24Button
                 type="submit"
-                color="air-tertiary-no-accent"
-                :loading="loading"
+                class="dashboard-action" color="air-primary"
                 label="Отправить"
                 icon="i-bx24-outline-send"
               />

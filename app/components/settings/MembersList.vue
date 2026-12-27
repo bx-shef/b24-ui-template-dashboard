@@ -22,7 +22,7 @@ const items = (member: Member) => [{
     <li
       v-for="(member, index) in members"
       :key="index"
-      class="flex items-center justify-between gap-3 py-3 px-4 sm:px-6"
+      class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-3 px-4 sm:px-6"
     >
       <div class="flex items-center gap-3 min-w-0">
         <B24Avatar
@@ -51,6 +51,7 @@ const items = (member: Member) => [{
 
         <B24DropdownMenu :items="items(member)" :content="{ align: 'end' }">
           <B24Button
+            :aria-label="`Действия с сотрудником ${member.name}`"
             icon="i-bx24-outline-more-vertical-l"
             color="air-tertiary-no-accent"
 
