@@ -266,6 +266,13 @@ async function verifyMetadata(browser) {
     }
     assert.equal(titles.size, 7)
     assert.equal(descriptions.size, 7)
+    for (const theme of ['dark', 'light']) {
+      await page.emulateMedia({ colorScheme: theme })
+      const response = await page.goto(base + '/net-takoy-stranicy')
+      assert.equal(response.status(), 404)
+      await page.getByText('Страница не найдена', { exact: true }).first().waitFor()
+      await page.waitForFunction(mode => document.documentElement.classList.contains(mode), theme)
+    }
     await page.goto(base + '/inbox/')
     await page.locator('a[href="/customers"]:visible').first().click()
     await page.waitForFunction(url => document.querySelector('link[rel="canonical"]')?.href === url, origin + '/customers')
