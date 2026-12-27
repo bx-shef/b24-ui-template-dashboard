@@ -123,6 +123,7 @@ const columns: TableColumn<User>[] = [
       return h('div', { class: 'flex items-center gap-3' }, [
         h(B24Avatar, {
           ...row.original.avatar,
+          alt: '',
           size: 'lg'
         }),
         h('div', undefined, [
@@ -188,6 +189,7 @@ const columns: TableColumn<User>[] = [
           },
           () =>
             h(B24Button, {
+              'aria-label': `Действия с клиентом ${row.original.name}`,
               icon: 'i-bx24-outline-more-vertical-l',
               color: 'air-tertiary-no-accent',
 
@@ -280,6 +282,7 @@ const pagination = ref({
               { label: 'Ошибка доставки', value: 'bounced' }
             ]"
             :b24ui="{ trailingIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200' }"
+            aria-label="Статус подписки"
             placeholder="Статус подписки"
             class="min-w-28"
           />
