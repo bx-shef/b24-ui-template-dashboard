@@ -57,6 +57,29 @@ Production-сервер запускается командой `node .output/se
 
 [Мобильный экран](screenshots/mobile.png) · [Описание для поисковых ассистентов](https://dashboard.templates.bx-shef.by/llms.txt)
 
+## Деплой в Битрикс24 Вайбкод
+
+Для шаблона `dashboard` используйте профиль `catalog`. Добавьте его в корневой `vibecode.json`, сохранив другие профили, и закоммитьте файл. GitHub Action читает конфигурацию из HEAD.
+
+```json
+{
+  "catalog": {
+    "runtime": "node24",
+    "directory": ".output",
+    "start": "node server/index.mjs",
+    "healthPath": "/"
+  }
+}
+```
+
+На Linux с Node.js 24 выполните `npm ci` и `npm run build`. В корень архива попадает содержимое `.output`. Из корня архива сервер запускается командой `node server/index.mjs` на порту 3000.
+
+[Скопируйте workflow из Starter](https://github.com/bx-shef/b24-ui-template-starter/blob/343b5c5d4dae949ec00beeef75dd35ca901beb8b/docs/VIBECODE.md#пример-workflow-для-каталога). Сначала проверьте упаковку с выключенным `deploy`. Для отправки в приватное приложение Galaxy укажите VIBE_SERVER_ID и передайте VIBE_API_KEY и полный VIBE_ENV_JSON только защищённому шагу публикации. При обновлении укажите версию снимка в `base`.
+
+После публикации проверьте `/`. На главной выберите «По неделям» и проверьте, что выбранный период появился в поле.
+
+[Быстрый старт](https://vibecode.bitrix24.tech/docs/quickstart) · [Deploy API](https://vibecode.bitrix24.tech/docs/infra/deploy/deploy) · [Секреты приложения](https://vibecode.bitrix24.tech/docs/applications/app-secrets)
+
 ## Источники и другие примеры
 
 [Оригинал Nuxt UI (ревизия переноса)](https://github.com/nuxt-ui-templates/dashboard/tree/650397f9942e4fe37e9939a0991330d2f20c6e9f) · [Шаблон Bitrix24 (ревизия для сравнения)](https://github.com/bitrix24/templates-dashboard/tree/d28230dd16bfcefaa3796aa4baf56d606db7d896)
