@@ -1,42 +1,47 @@
 # Карта проекта Dashboard
 
-Последняя сверка — 2026-12-15.
+Последняя сверка — 2026-12-28.
+
+## Основной сценарий
 
 Dashboard — шаблон рабочего кабинета на Nuxt и Битрикс24 UI. Он объединяет отчёт о выручке, входящие, список клиентов и настройки команды. [Открыть демо](https://dashboard.templates.bx-shef.by/) · [Исходный шаблон Nuxt UI](https://github.com/nuxt-ui-templates/dashboard/tree/650397f9942e4fe37e9939a0991330d2f20c6e9f)
-
-## Запуск и проверка
-
-Используйте Node.js 24. Для локального запуска обязательных переменных окружения нет. `HOST` и `PORT` задают адрес и порт собранного сервера.
-
-```sh
-npm ci
-npm run dev
-```
 
 1. На главной выберите «По неделям». Поле группировки должно показать выбранный период.
 2. В разделе «Клиенты» отсортируйте столбец «Эл. почта», затем выберите строку. Значок сортировки и состояние флажка должны измениться.
 3. Во «Входящих» откройте переписку и введите ответ в черновик. Проверьте, что текст появился в поле.
 4. Через «Оформление» переключите тему и проверьте, что активный пункт бокового меню читается.
 
-Повторите проверку на 390 и 1440 CSS px в обеих темах. Перед PR выполните `npm run lint`, `npm run typecheck` и `npm run build`. Собранный сервер запускается командой `node .output/server/index.mjs`. CI выполняет браузерную проверку на локальном сервере после сборки. [Тест Chromium](../tests/browser.cjs) · [CI](../.github/workflows/verify.yml)
+[Публичное демо](https://dashboard.templates.bx-shef.by/) · [Браузерная проверка](../tests/browser.cjs)
 
-## Структура
+## Архитектура и зависимости
 
-| Часть | Где искать |
-| --- | --- |
-| Отчёт, входящие, клиенты и настройки | [Страницы Nuxt](../app/pages/) |
-| Компоненты и состояние | [Компоненты](../app/components/) · [Композаблы](../app/composables/) |
-| Данные демо | [Серверные маршруты](../server/api/) |
-| Сборка и зависимости | [Конфигурация Nuxt](../nuxt.config.ts) · [Lockfile](../package-lock.json) |
+Nuxt. [Маршруты](../app/pages/) и [компоненты](../app/components/) отвечают за интерфейс. [Состояние и обработчики](../app/composables/). [Серверные обработчики](../server/). [Статические файлы](../public/).
 
-## Версии и выкладка
+Используются `@bxshefby/b24ui-nuxt@3.2.0` и `@bxshefby/icons-json@0.7.2`. [Команды и зависимости](../package.json) · [Зафиксированные версии](../package-lock.json)
 
-- `@bxshefby/b24ui-nuxt` — 2.20.0. `@bxshefby/icons-json` — 0.7.0. Обе версии сверены с lockfile.
-- Демо собирается из проверенной ветки `main`. Фактический коммит указан в `sourceSha` на стенде. Поле `runId` ведёт к сборке. [Публичный манифест](https://dashboard.templates.bx-shef.by/template-build.json) · [Каталог](https://github.com/bx-shef/b24-ui/blob/main/docs/content/templates.yml) · [Порядок выкладки](https://github.com/bx-shef/b24-ui/blob/main/deploy/templates/README.md)
-- Правки шаблона отправляются в `main` через PR. [Правила Dashboard](../AGENTS.md)
+## Запуск и проверка
+
+Потребуются Node.js 24 и npm. Для основного сценария не нужны внешние ключи.
+
+В корне проекта выполните `npm ci`, затем `npm run dev`. Откройте адрес из терминала. Повторите основной сценарий при ширине 390 и 1440 px в обеих темах, проверьте фокус при работе с клавиатурой.
+
+Остановите сервер разработки. Перед PR выполните проверки по порядку.
+
+```sh
+npm run lint
+npm run typecheck
+npm run build
+npm run test
+```
+
+Для просмотра сборки используйте `npm run preview`. Настройка браузера и запуск тестов описаны в [CI](../.github/workflows/verify.yml).
+
+## Работа с репозиторием и выкладка
+
+Создайте ветку от актуальной `main`. Следуйте [правилам проекта](../AGENTS.md), приложите результаты проверки к PR. После ревью и успешного CI изменения попадают в `main`.
+
+[Template images](https://github.com/bx-shef/b24-ui/actions/workflows/template-images.yml) собирает демо из `main` по [каталогу](https://github.com/bx-shef/b24-ui/blob/main/docs/content/templates.yml). Сборка заменяет [локальную заготовку](../template-build.json). В [манифесте стенда](https://dashboard.templates.bx-shef.by/template-build.json) сравните `sourceSha` с [последним коммитом](https://github.com/bx-shef/b24-ui-template-dashboard/commits/main/). Поле `runId` указывает на запуск сборки в b24-ui. При расхождении проверьте [порядок выкладки](https://github.com/bx-shef/b24-ui/blob/main/deploy/templates/README.md). Обновлять SHA вручную не требуется.
 
 ## Открытые задачи
 
-- [Адаптивность окон и нижний отступ](https://github.com/bx-shef/b24-ui-template-dashboard/issues/15).
-- [Шкала графика и заголовок входящих](https://github.com/bx-shef/b24-ui-template-dashboard/issues/16).
-- [Приёмка шаблонов BX-SHEF](https://github.com/bx-shef/b24-ui/issues/226).
+[Текущие задачи шаблона](https://github.com/bx-shef/b24-ui-template-dashboard/issues?q=is%3Aissue+is%3Aopen) · [Открытые задачи библиотеки](https://github.com/bx-shef/b24-ui/issues?q=is%3Aissue+is%3Aopen)
