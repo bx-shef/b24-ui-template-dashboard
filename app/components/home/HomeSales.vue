@@ -37,7 +37,7 @@ const columns: TableColumn<Sale>[] = [
         refunded: 'air-secondary' as const
       }[row.getValue('status') as string]
 
-      return h(B24Badge, { color }, () =>
+      return h(B24Badge, { color, class: row.original.status === 'paid' ? 'order-paid' : undefined }, () =>
         ({ paid: 'Оплачен', failed: 'Ошибка', refunded: 'Возврат' })[row.original.status]
       )
     }
@@ -65,9 +65,12 @@ const columns: TableColumn<Sale>[] = [
 
 <template>
   <B24Table
+    tabindex="0"
+    role="region"
+    aria-label="Таблица заказов"
     :data="data"
     :columns="columns"
-    class="shrink-0"
+    class="shrink-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
     :b24ui="{
       base: 'table-fixed border-separate border-spacing-0',
       thead: '[&>tr]:bg-elevated/50 [&>tr]:after:content-none',
