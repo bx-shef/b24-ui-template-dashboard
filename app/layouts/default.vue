@@ -145,7 +145,7 @@ const cookie = useCookie('cookie-consent')
       >
         <p class="min-w-0 text-sm">Для настроек интерфейса используются локальные файлы cookie.</p>
         <div class="flex flex-wrap items-center gap-2">
-          <B24Button label="Принять" class="dashboard-action" color="air-primary" @click="cookie = 'accepted'" />
+          <B24Button label="Принять" color="air-primary" @click="cookie = 'accepted'" />
           <B24Button label="Отклонить" color="air-tertiary-no-accent" @click="cookie = 'declined'" />
         </div>
       </section>
