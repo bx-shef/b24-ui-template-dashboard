@@ -110,6 +110,7 @@ const cookie = useCookie('cookie-consent')
         <B24DashboardSearchButton :collapsed="collapsed" class="bg-transparent ring-default" />
 
         <B24NavigationMenu
+          aria-label="Разделы кабинета"
           :collapsed="collapsed"
           :items="links[0]"
           orientation="vertical"
@@ -118,6 +119,7 @@ const cookie = useCookie('cookie-consent')
         />
 
         <B24NavigationMenu
+          aria-label="Дополнительные ссылки"
           :collapsed="collapsed"
           :items="links[1]"
           orientation="vertical"
@@ -134,9 +136,9 @@ const cookie = useCookie('cookie-consent')
     <B24DashboardSearch :groups="groups" />
 
     <div class="flex min-h-0 min-w-0 flex-1 flex-col">
-      <div data-dashboard-content class="flex min-h-0 min-w-0 flex-1">
+      <main data-dashboard-content class="flex min-h-0 min-w-0 flex-1">
         <slot />
-      </div>
+      </main>
 
       <section
         v-if="!cookie"

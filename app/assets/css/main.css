@@ -15,3 +15,7 @@ body { background: var(--ui-color-bg-content-primary); color: var(--ui-color-bas
   background-color: var(--ui-color-accent-main-primary);
   color: var(--ui-color-base-black-fixed);
 }
+
+/* Статус оплаты внутри таблицы. */
+.order-paid [data-slot="wrapper"] { color: #10291e; }
+nav [data-slot="linkLabel"]:not(.menu-item-vertical-active *), nav [data-slot="fallback"]:not(.menu-item-vertical-active *) { color: var(--ui-color-base-1); }
