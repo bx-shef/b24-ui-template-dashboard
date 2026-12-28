@@ -15,10 +15,3 @@ body { background: var(--ui-color-bg-content-primary); color: var(--ui-color-bas
   background-color: var(--ui-color-accent-main-primary);
   color: var(--ui-color-base-black-fixed);
 }
-
-.dashboard-action:not(:disabled),
-.dashboard-compose-button:not(:disabled),
-.customer-pagination [aria-current='page'] {
-  --b24ui-btn-filled-background: var(--ui-color-accent-main-primary);
-  color: var(--ui-color-base-black-fixed);
-}
