@@ -8,13 +8,18 @@ async function assertIcon(container, icon) {
   const path = icon.body.match(/\bd="([^"]+)"/)[1]
   const rendered = container.locator('.iconify').first()
   await rendered.waitFor()
-  const matches = await rendered.evaluate((el, expected) => {
+  // Sorting may replace the previous icon after the click resolves.
+  const matches = () => rendered.evaluate((el, expected) => {
     if (el.tagName.toLowerCase() === 'svg') {
       return el.querySelector('path')?.getAttribute('d') === expected
     }
     return decodeURIComponent(getComputedStyle(el).maskImage).includes(expected)
   }, path)
-  assert.ok(matches, 'В элементе должен отображаться исходный SVG из локальной коллекции')
+  for (let attempt = 0; attempt < 20; attempt++) {
+    if (await matches()) return
+    await container.page().waitForTimeout(50)
+  }
+  assert.ok(await matches(), 'В элементе должен отображаться исходный SVG из локальной коллекции')
 }
 
 async function assertAirButton(control) {
