@@ -2,6 +2,8 @@
 
 # Dashboard
 
+[![Поддерживается деплой в Битрикс24 Вайбкод](https://img.shields.io/badge/%D0%91%D0%B8%D1%82%D1%80%D0%B8%D0%BA%D1%8124-%D0%92%D0%B0%D0%B9%D0%B1%D0%BA%D0%BE%D0%B4-147D93)](docs/VIBECODE.md#github-actions)
+
 «Лавка заказов» — шаблон на Nuxt с Bitrix24 UI для разработчиков, которые создают рабочее место команды интернет-магазина. В демо можно посмотреть выручку, разобрать письма и отфильтровать клиентов.
 
 <p align="center">
@@ -59,29 +61,6 @@ Production-сервер запускается командой `node .output/se
 
 [Мобильный экран](screenshots/mobile.png) · [Описание для поисковых ассистентов](https://dashboard.templates.bx-shef.by/llms.txt)
 
-## Деплой в Битрикс24 Вайбкод
-
-Для шаблона `dashboard` используйте профиль `catalog`. Добавьте его в корневой `vibecode.json`, сохранив другие профили, и закоммитьте файл. GitHub Action читает конфигурацию из HEAD.
-
-```json
-{
-  "catalog": {
-    "runtime": "node24",
-    "directory": ".output",
-    "start": "node server/index.mjs",
-    "healthPath": "/"
-  }
-}
-```
-
-На Linux с Node.js 24 выполните `npm ci` и `npm run build`. В корень архива попадает содержимое `.output`. Из корня архива сервер запускается командой `node server/index.mjs` на порту 3000.
-
-[Скопируйте workflow из Starter](https://github.com/bx-shef/b24-ui-template-starter/blob/343b5c5d4dae949ec00beeef75dd35ca901beb8b/docs/VIBECODE.md#пример-workflow-для-каталога). Сначала проверьте упаковку с выключенным `deploy`. Для отправки в приватное приложение Galaxy укажите VIBE_SERVER_ID и передайте VIBE_API_KEY и полный VIBE_ENV_JSON только защищённому шагу публикации. При обновлении укажите версию снимка в `base`.
-
-После публикации проверьте `/`. На главной выберите «По неделям» и проверьте, что выбранный период появился в поле.
-
-[Быстрый старт](https://vibecode.bitrix24.tech/docs/quickstart) · [Deploy API](https://vibecode.bitrix24.tech/docs/infra/deploy/deploy) · [Секреты приложения](https://vibecode.bitrix24.tech/docs/applications/app-secrets)
-
 ## Источники и другие примеры
 
 [Оригинал Nuxt UI (ревизия переноса)](https://github.com/nuxt-ui-templates/dashboard/tree/650397f9942e4fe37e9939a0991330d2f20c6e9f) · [Шаблон Bitrix24 (ревизия для сравнения)](https://github.com/bitrix24/templates-dashboard/tree/d28230dd16bfcefaa3796aa4baf56d606db7d896)
@@ -95,3 +74,11 @@ Production-сервер запускается командой `node .output/se
 Меню «О шаблоне» ведёт в каталог и к запуску GitHub Actions, собравшему образ. В самостоятельной копии значения берутся из `template-build.json`. В каталоге staging CI формирует этот файл перед сборкой.
 
 Публичные идентификаторы счётчиков задаются переменными GitHub Actions `TEMPLATES_GA4_ID` и `TEMPLATES_METRIKA_ID`. В локальной копии им соответствуют поля `ga4` и `metrika` в `template-build.json`. Пустые значения отключают интеграции. Посетитель может включить сбор событий и отозвать согласие в меню «О шаблоне». Счётчики получают тип маршрута, название действия, идентификатор шаблона и SHA сборки. Поля форм, текст документов, параметры URL и идентификаторы диалогов исключены.
+
+## Развёртывание
+
+### Битрикс24 Вайбкод
+
+1. [Настройте доступ к серверу](docs/VIBECODE.md#github-actions) один раз.
+2. В GitHub откройте **Actions → Вайбкод → Run workflow** и выберите `main`.
+3. После успешного запуска откройте приложение в кабинете Вайбкода.
