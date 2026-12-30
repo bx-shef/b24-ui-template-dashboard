@@ -48,7 +48,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     </template>
     <template #footer>
       <B24Button label="Отмена" color="air-tertiary-no-accent" @click="open = false" />
-      <B24Button class="dashboard-action" form="create-customer" label="Создать" color="air-primary" type="submit" />
+      <B24Button form="create-customer" label="Создать" color="air-primary" type="submit" />
     </template>
   </B24Modal>
 </template>

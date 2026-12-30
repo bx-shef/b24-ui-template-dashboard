@@ -8,7 +8,7 @@ defineProps<{
 
 const teams = useLocalStorage('dashboard:teams', ['Лавка заказов', 'Склад', 'Поддержка'], { initOnMounted: true })
 const selectedName = useLocalStorage('dashboard:team', 'Лавка заказов', { initOnMounted: true })
-const selectedTeam = computed(() => ({ label: selectedName.value, avatar: { src: '/team.svg', alt: selectedName.value } }))
+const selectedTeam = computed(() => ({ label: selectedName.value, avatar: { src: '/team.svg', alt: '' } }))
 const creating = ref(false)
 const newTeam = ref('')
 function createTeam() {
@@ -50,6 +50,7 @@ const items = computed<DropdownMenuItem[][]>(() => {
         label: collapsed ? undefined : selectedTeam?.label,
         trailingIcon: collapsed ? undefined : 'i-bx24-actions-expand-1'
       }"
+      :aria-label="selectedTeam.label"
       color="air-tertiary-no-accent"
 
       block
@@ -68,7 +69,7 @@ const items = computed<DropdownMenuItem[][]>(() => {
       </form>
     </template>
     <template #footer>
-      <B24Button class="dashboard-action max-md:self-end" type="submit" form="create-team" label="Создать" color="air-primary" />
+      <B24Button class="max-md:self-end" type="submit" form="create-team" label="Создать" color="air-primary" />
     </template>
   </B24Modal>
 </template>

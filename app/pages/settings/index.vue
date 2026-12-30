@@ -76,7 +76,7 @@ function onFileClick() {
         label="Сохранить изменения"
         color="air-primary"
         type="submit"
-        class="dashboard-action w-fit lg:ms-auto"
+        class="w-fit lg:ms-auto"
       />
     </B24PageCard>
 

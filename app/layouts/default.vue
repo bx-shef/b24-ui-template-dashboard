@@ -110,6 +110,7 @@ const cookie = useCookie('cookie-consent')
         <B24DashboardSearchButton :collapsed="collapsed" class="bg-transparent ring-default" />
 
         <B24NavigationMenu
+          aria-label="Разделы кабинета"
           :collapsed="collapsed"
           :items="links[0]"
           orientation="vertical"
@@ -118,6 +119,7 @@ const cookie = useCookie('cookie-consent')
         />
 
         <B24NavigationMenu
+          aria-label="Дополнительные ссылки"
           :collapsed="collapsed"
           :items="links[1]"
           orientation="vertical"
@@ -134,9 +136,9 @@ const cookie = useCookie('cookie-consent')
     <B24DashboardSearch :groups="groups" />
 
     <div class="flex min-h-0 min-w-0 flex-1 flex-col">
-      <div data-dashboard-content class="flex min-h-0 min-w-0 flex-1">
+      <main data-dashboard-content class="flex min-h-0 min-w-0 flex-1">
         <slot />
-      </div>
+      </main>
 
       <section
         v-if="!cookie"
@@ -145,7 +147,7 @@ const cookie = useCookie('cookie-consent')
       >
         <p class="min-w-0 text-sm">Для настроек интерфейса используются локальные файлы cookie.</p>
         <div class="flex flex-wrap items-center gap-2">
-          <B24Button label="Принять" class="dashboard-action" color="air-primary" @click="cookie = 'accepted'" />
+          <B24Button label="Принять" color="air-primary" @click="cookie = 'accepted'" />
           <B24Button label="Отклонить" color="air-tertiary-no-accent" @click="cookie = 'declined'" />
         </div>
       </section>

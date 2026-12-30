@@ -185,7 +185,7 @@ function onSubmit() {
               />
               <B24Button
                 type="submit"
-                class="dashboard-action" color="air-primary"
+                color="air-primary"
                 label="Отправить"
                 icon="i-bx24-outline-send"
               />
